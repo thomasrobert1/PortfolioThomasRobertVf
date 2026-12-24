@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Thomas Robert | Mechanical engineering, plasma propulsion</title>
+  <meta name="description" data-i18n-attrs="content:meta.description" content="Mechanical engineering student at Arts et Métiers (ENSAM), Paris. Plasma propulsion for small satellites, mechanical design, and leading student engineering teams.">
+
+  <!-- Aperçu lors du partage du lien (LinkedIn, e-mail, Slack…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thomas Robert | Mechanical engineering, plasma propulsion">
+  <meta property="og:description" content="Plasma propulsion for small satellites, mechanical design, and leading student engineering teams.">
+  <meta property="og:url" content="https://thomasrobert.pro/">
+  <meta property="og:image" content="https://thomasrobert.pro/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Évite le clignotement anglais → français au chargement (voir js/i18n.js) -->
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var l = q || localStorage.getItem('portfolio-lang');
+        if (l === 'fr') {
+          document.documentElement.setAttribute('lang', l);
+          document.documentElement.setAttribute('data-lang-loading', '');
+        }
+      } catch (e) { /* localStorage indisponible : on reste en anglais */ }
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..850&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="nav">
+    <a href="#home" class="nav-name">Thomas Robert</a>
+    <nav class="nav-links" id="nav-links" data-i18n-attrs="aria-label:nav.label" aria-label="Main">
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="#education" data-i18n="nav.education">Education</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div data-lang-switch></div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== ACCUEIL ===================== -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1>Thomas <br>Robert</h1>
+        <p class="hero-lede" data-i18n="hero.lede">I work on plasma propulsion for small satellites, from feasibility study to prototype.</p>
+        <p class="hero-sub" data-i18n="hero.sub">Mechanical engineering student at Arts et Métiers, Paris. Currently applying to U.S. master’s programs for Fall 2027, and looking for a Summer 2027 internship.</p>
+        <div class="actions">
+          <a href="#projects" class="btn btn-solid" data-i18n="hero.projects">See my projects</a>
+          <a href="assets/cv/CV.pdf" class="btn" data-file="assets/cv/CV.pdf" download="Thomas-Robert-Resume.pdf" data-i18n="hero.resume">Resume (PDF)</a>
+          <a href="assets/portfolio/Thomas-Robert-Portfolio-EN.pdf" class="btn" data-file="assets/portfolio/Thomas-Robert-Portfolio-EN.pdf" download data-i18n="hero.portfolio" data-i18n-attrs="href:portfolio.file">Portfolio (PDF)</a>
+        </div>
+      </div>
+      <img class="hero-portrait" src="assets/img/portrait.webp" width="832" height="749" alt="Thomas Robert">
+    </section>
+
+    <!-- ===================== LOGOS ===================== -->
+    <section class="places" data-i18n-attrs="aria-label:places.label" aria-label="Where I study, work and lead">
+      <a href="#arts-et-metiers"><img class="logo l-am" src="assets/img/logos/arts-et-metiers.svg" alt="Arts et Métiers">
+        <span data-i18n="places.am"><b>BS &amp; MS in Mechanical Engineering</b>GPA 3.50/4.0 (Year 1)</span></a>
+      <a href="#lazaristes"><img class="logo l-laz" src="assets/img/logos/aux-lazaristes.svg" alt="Aux Lazaristes La Salle, Lyon">
+        <span data-i18n="places.laz"><b>Preparatory classes</b>GPA 3.96/4.0</span></a>
+      <a href="#lam"><img class="logo l-lam" src="assets/img/logos/lam.svg" alt="Laboratoire d’Astrophysique de Marseille">
+        <span data-i18n="places.lam"><b>Research Intern</b>July 2026</span></a>
+      <a href="#am-space"><img class="logo l-space" src="assets/img/logos/am-space.png" alt="AM Space">
+        <span data-i18n="places.space"><b>Vice President</b>Since August 2026</span></a>
+      <a href="#amje"><img class="logo l-amje" src="assets/img/logos/amje.png" alt="AMJE">
+        <span data-i18n="places.amje"><b>Head of Quality &amp; Audit</b>Since June 2026</span></a>
+    </section>
+
+    <!-- ===================== PROJETS (générés depuis js/projects-data.js) ===================== -->
+    <section class="section wrap" id="projects">
+      <h2 data-i18n="projects.title">Projects</h2>
+      <div class="project-grid" id="projects-featured"></div>
+      <div class="project-list" id="projects-more"></div>
+    </section>
+
+    <!-- ===================== EXPÉRIENCE ===================== -->
+    <section class="section wrap" id="experience">
+      <h2 data-i18n="exp.title">Experience</h2>
+        <article class="row" id="lam">
+          <img class="logo l-lam" src="assets/img/logos/lam.svg" alt="Laboratoire d’Astrophysique de Marseille">
+          <div class="row-head">
+            <h3 data-i18n="exp.lam.role">Research Intern</h3>
+            <p data-i18n="exp.lam.org">Marseille Astrophysics Laboratory (LAM)</p>
+            <p class="muted" data-i18n="exp.lam.date">July 2026, Marseille</p>
+          </div>
+          <ul data-i18n="exp.lam.list">
+            <li>Inventoried and characterized <strong>1,200 components across 300 references</strong>, including sensitive, high-value equipment.</li>
+            <li>Developed a web-based inventory system with an integrated database.</li>
+            <li>Reorganized, labeled and secured the component storage.</li>
+          </ul>
+        </article>
+
+        <article class="row" id="am-space">
+          <img class="logo l-space" src="assets/img/logos/am-space.png" alt="AM Space">
+          <div class="row-head">
+            <h3 data-i18n="exp.space.role">Vice President</h3>
+            <p data-i18n="exp.space.org">AM Space, the aerospace association of Arts et Métiers</p>
+            <p class="muted" data-i18n="exp.space.date">August 2026 to present, Paris</p>
+          </div>
+          <ul data-i18n="exp.space.list">
+            <li>Launched a feasibility study of a CubeSat thruster combining a helicon source with ECR heating, and lead its <strong>team of 7</strong> (September 2026 to January 2027).</li>
+            <li>Taking over the helicon prototype started by last year’s team, with assembly from January 2027.</li>
+            <li>Restructured the association: new workflows, new tools, new internal and external communication.</li>
+            <li>Lead preparations for EPS 2027 in Lausanne and C’Space 2027, organized by the French space agency (CNES).</li>
+            <li>Founded an amateur astronomy group.</li>
+          </ul>
+        </article>
+
+        <article class="row" id="amje">
+          <img class="logo l-amje" src="assets/img/logos/amje.png" alt="AMJE">
+          <div class="row-head">
+            <h3 data-i18n="exp.amje.role">Head of Quality, Performance &amp; Audit</h3>
+            <p data-i18n="exp.amje.org">AMJE, the student-run engineering consulting firm of Arts et Métiers (€350K revenue). Board member.</p>
+            <p class="muted" data-i18n="exp.amje.date">June 2026 to present, Paris</p>
+          </div>
+          <ul data-i18n="exp.amje.list">
+            <li>Reviewed and corrected <strong>more than 300 documents and reports</strong>, and audited 10 client projects.</li>
+            <li>Manage a team of 6, and co-manage 50 business managers with the Commercial Director.</li>
+            <li>Developing an AI tool that detects errors and non-compliance in anonymized documents.</li>
+            <li>Co-managed a team of 4 for two 2026 national awards: the Alten Award for Best Engineering Consulting Project (finalist) and the BNP Paribas Award for Best AI &amp; Performance Strategy.</li>
+            <li>Training as an auditor-consultant for the French National Confederation of Junior Enterprises (CNJE): two of three stages completed.</li>
+          </ul>
+        </article>
+
+        <article class="row" id="tutoring">
+          <p class="row-name" aria-hidden="true">Thomas Robert</p>
+          <div class="row-head">
+            <h3 data-i18n="exp.tutor.role">Self-Employed Private Tutor</h3>
+            <p data-i18n="exp.tutor.org">My own business, registered as a <em>micro-entreprise</em> (French sole proprietorship)</p>
+            <p class="muted" data-i18n="exp.tutor.date">December 2026 to present, Paris</p>
+          </div>
+          <ul data-i18n="exp.tutor.list">
+            <li>Set up my own business to tutor middle and high school students in <strong>mathematics, physics and engineering sciences</strong>.</li>
+            <li>Offer academic support, homework help and subject coaching. First clients already identified.</li>
+          </ul>
+        </article>
+    </section>
+
+    <!-- ===================== FORMATION ===================== -->
+    <section class="section wrap" id="education">
+      <h2 data-i18n="edu.title">Education</h2>
+        <article class="row" id="arts-et-metiers">
+          <img class="logo l-am" src="assets/img/logos/arts-et-metiers.svg" alt="Arts et Métiers">
+          <div class="row-head">
+            <h3 data-i18n="edu.am.title">Combined BS &amp; MS in Industrial &amp; Mechanical Engineering</h3>
+            <p>Arts et Métiers (ENSAM)</p>
+            <p class="muted" data-i18n="edu.am.date">2025 to present. GPA 3.50/4.0 (Year 1)</p>
+          </div>
+          <div class="row-text" data-i18n="edu.am.text">
+            <p>One of the top 10 engineering <em>grandes écoles</em>, the selective French schools that admit students through national competitive exams.</p>
+            <p class="muted">Fluid, solid and continuum mechanics, finite element analysis, materials science, thermodynamics, industrial simulation, product design and manufacturing, entrepreneurship.</p>
+          </div>
+        </article>
+        <article class="row" id="lazaristes">
+          <img class="logo l-laz" src="assets/img/logos/aux-lazaristes.svg" alt="Aux Lazaristes La Salle, Lyon">
+          <div class="row-head">
+            <h3 data-i18n="edu.cpge.title">Preparatory classes for engineering schools (CPGE)</h3>
+            <p>Lycée Aux Lazaristes, Lyon</p>
+            <p class="muted" data-i18n="edu.cpge.date">2023 to 2025. GPA 3.96/4.0</p>
+          </div>
+          <div class="row-text" data-i18n="edu.cpge.text">
+            <p>Two years of intensive undergraduate mathematics and physics leading to the national exams. Ranked in the <strong>top 25% of 3,684 candidates</strong> in the CentraleSupélec exam.</p>
+            <p class="muted">Algebra, analysis, topology, mechanics, thermodynamics, electromagnetism, engineering sciences.</p>
+          </div>
+        </article>
+    </section>
+
+    <!-- ===================== COMPÉTENCES ===================== -->
+    <section class="skills" id="skills">
+      <img src="assets/img/foundry.jpg" width="1200" height="1600" loading="lazy"
+           data-i18n-attrs="alt:skills.photo" alt="Holding a freshly cast metal part with tongs in the school workshop">
+      <div class="skills-text">
+        <h2 data-i18n="skills.title">Skills</h2>
+        <dl>
+          <div><dt data-i18n="skills.makeT">Fabrication</dt><dd data-i18n="skills.make">Foundry, CNC machining, welding, 3D printing</dd></div>
+          <div><dt data-i18n="skills.designT">Design</dt><dd data-i18n="skills.design">3DEXPERIENCE, CATIA V5, finite element analysis (Abaqus)</dd></div>
+          <div><dt data-i18n="skills.controlT">Control</dt><dd data-i18n="skills.control">Arduino, PID control, sensors</dd></div>
+          <div><dt data-i18n="skills.toolsT">Digital tools</dt><dd data-i18n="skills.tools">Airtable, Slack apps, Microsoft 365, Adobe Creative Suite</dd></div>
+          <div><dt data-i18n="skills.langT">Languages</dt><dd data-i18n="skills.lang">French (native), English (C1, TOEFL iBT 5/6), German (C1)</dd></div>
+        </dl>
+      </div>
+      <div class="workshop">
+        <figure><img src="assets/img/workshop/lathe.jpg" width="1400" height="1050" loading="lazy" data-i18n-attrs="alt:shop.latheAlt" alt="Cast aluminum part mounted on a lathe, with chips on the slide">
+          <figcaption data-i18n="shop.lathe">Turning a cast aluminum part</figcaption></figure>
+        <figure><img src="assets/img/workshop/caliper.jpg" width="900" height="1200" loading="lazy" data-i18n-attrs="alt:shop.caliperAlt" alt="Hands measuring the bore of a machined aluminum part with a caliper">
+          <figcaption data-i18n="shop.caliper">Checking a bore with a caliper</figcaption></figure>
+        <figure><img src="assets/img/workshop/cmm.jpg" width="1400" height="1050" loading="lazy" data-i18n-attrs="alt:shop.cmmAlt" alt="Probe of a coordinate measuring machine touching a cast aluminum part">
+          <figcaption data-i18n="shop.cmm">Inspection on a coordinate measuring machine</figcaption></figure>
+        <figure><img src="assets/img/workshop/injection.jpg" width="900" height="1200" loading="lazy" data-i18n-attrs="alt:shop.injectionAlt" alt="Injection molding machine in the workshop">
+          <figcaption data-i18n="shop.injection">Injection molding machine</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===================== À PROPOS ===================== -->
+    <section class="section wrap about" id="about">
+      <h2 data-i18n="about.title">About</h2>
+      <div data-i18n="about.text">
+        <p class="about-lead">Good hardware is half of the work. A space project also needs a schedule, a budget and a team run with the same rigor. I want a career that covers both halves.</p>
+        <p>I grew up between southern France and Berlin, where I lived for five years. That is where my English and German come from, and my habit of taking the time to understand something fully before I act on it.</p>
+        <p>Outside of engineering: badminton, tennis, chess, fishing, cooking, and planets on clear nights.</p>
+      </div>
+      <figure class="about-photo">
+        <img src="assets/img/arc-de-triomphe.jpg" width="1600" height="1200" loading="lazy" data-i18n-attrs="alt:about.photoAlt" alt="Arts et Métiers students in uniform around the eternal flame, at night">
+        <figcaption data-i18n="about.photo">Arts et Métiers students at the Tomb of the Unknown Soldier, Arc de Triomphe, Paris.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2 data-i18n="contact.title">Contact</h2>
+        <a class="contact-mail" href="mailto:trobert.compain@gmail.com">trobert.compain<wbr>@gmail.com</a>
+        <div class="contact-grid">
+          <div>
+            <h3 data-i18n="contact.gradT">Master’s applications, Fall 2027</h3>
+            <p data-i18n="contact.grad">I am currently applying to master’s programs in the United States. If you are reading my application, I would be glad to answer your questions, or to discuss propulsion, space systems and mechanical design work in your group.</p>
+            <a class="btn" href="mailto:trobert.compain@gmail.com?subject=Master%27s%20application%20-%20Thomas%20Robert" data-i18n="contact.gradCta">Email me about my application</a>
+          </div>
+          <div>
+            <h3 data-i18n="contact.internT">Internships, Summer 2027</h3>
+            <p data-i18n="contact.intern">I am looking for hands-on work in mechanical design, test or space hardware, in a company or a university laboratory. Available from June 7 to early August 2027.</p>
+            <a class="btn" href="mailto:trobert.compain@gmail.com?subject=Summer%202027%20internship%20-%20Thomas%20Robert" data-i18n="contact.internCta">Email me about an internship</a>
+          </div>
+        </div>
+        <footer class="footer">
+          <p>© <span id="year"></span> Thomas Robert</p>
+          <a href="https://www.linkedin.com/in/thomas-robert-834584345" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="assets/cv/CV.pdf" data-file="assets/cv/CV.pdf" download="Thomas-Robert-Resume.pdf" data-i18n="contact.resume">Resume (PDF)</a>
+          <a href="assets/portfolio/Thomas-Robert-Portfolio-EN.pdf" data-file="assets/portfolio/Thomas-Robert-Portfolio-EN.pdf" download data-i18n="contact.portfolio" data-i18n-attrs="href:portfolio.file">Portfolio (PDF)</a>
+          <a href="#home" data-i18n="footer.top">Back to top</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/drawings.js"></script>
+  <script src="js/projects-data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

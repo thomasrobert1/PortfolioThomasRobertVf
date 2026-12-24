@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project | Thomas Robert</title>
+  <meta name="description" content="Project by Thomas Robert, mechanical engineering student at Arts et Métiers (ENSAM), Paris.">
+  <meta property="og:title" content="Thomas Robert | Engineering projects">
+  <meta property="og:image" content="https://thomasrobert.pro/assets/img/og.png">
+
+  <!-- Évite le clignotement anglais → français au chargement (voir js/i18n.js) -->
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var l = q || localStorage.getItem('portfolio-lang');
+        if (l === 'fr') {
+          document.documentElement.setAttribute('lang', l);
+          document.documentElement.setAttribute('data-lang-loading', '');
+        }
+      } catch (e) { /* localStorage indisponible : on reste en anglais */ }
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,400..850&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+
+  <header class="nav">
+    <a href="index.html" class="nav-name">Thomas Robert</a>
+    <nav class="nav-links" id="nav-links" data-i18n-attrs="aria-label:nav.label" aria-label="Main">
+      <a href="index.html#projects" class="is-active" data-i18n="nav.projects">Projects</a>
+      <a href="index.html#experience" data-i18n="nav.experience">Experience</a>
+      <a href="index.html#education" data-i18n="nav.education">Education</a>
+      <a href="index.html#about" data-i18n="nav.about">About</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div data-lang-switch></div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Rempli par js/project-page.js à partir de js/projects-data.js -->
+  <main id="main"></main>
+
+  <footer class="footer footer-light wrap">
+    <p>© <span id="year"></span> Thomas Robert</p>
+    <a href="mailto:trobert.compain@gmail.com">trobert.compain@gmail.com</a>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/drawings.js"></script>
+  <script src="js/projects-data.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/project-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Vidéos de projets : MP4 (H.264), moins de 10 Mo.
+Noms attendus : helicon-prototype.mp4 et turbine.mp4

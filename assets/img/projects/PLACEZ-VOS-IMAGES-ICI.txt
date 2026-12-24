@@ -1,0 +1,3 @@
+Photos et captures des projets.
+Les noms attendus sont listés dans le README (section « Ajouter tes photos et documents »).
+Format paysage, 1600 px de large maximum, moins de 400 Ko par image.

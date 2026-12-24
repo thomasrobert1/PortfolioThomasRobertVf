@@ -1,0 +1,3 @@
+Ne dépose AUCUN rapport ici : tout fichier placé dans le site peut être téléchargé en ligne,
+même si aucune page ne contient de lien vers lui.
+Les informations des rapports sont reprises directement dans js/projects-data.js.
