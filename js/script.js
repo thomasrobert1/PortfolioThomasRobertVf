@@ -19,7 +19,7 @@
     const cover = project.cover || {};
     if (!drawing && !cover.src) return '';
     return `<div class="visual${drawing ? '' : ' is-empty'}${cover.fit === 'contain' ? ' is-contain' : ''}"${cover.background ? ` style="background:${esc(cover.background)}"` : ''}>${drawing}
-      ${cover.src ? `<img src="${esc(cover.src)}" alt="${esc(pick(cover.alt))}" data-cover hidden>` : ''}</div>`;
+      ${cover.src ? `<img src="${esc(pick(cover.src))}" alt="${esc(pick(cover.alt))}" data-cover hidden>` : ''}</div>`;
   }
 
   function wireCovers(root) {

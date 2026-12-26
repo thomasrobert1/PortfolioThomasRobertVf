@@ -171,6 +171,11 @@ h2 + .row{ margin-top: clamp(40px, 5vw, 72px); border-top: 2px solid var(--ink);
 .facts dd{ font-weight: 700; }
 .project-visual{ margin-top: 56px; }
 .project-visual .visual{ aspect-ratio: 2 / 1; }
+.project-visual.is-whole .visual.has-photo{ aspect-ratio: auto; }
+.project-visual.is-whole .visual img{ display: block; height: auto; padding: 0; }
+.project-visual.is-whole .visual img[hidden]{ display: none; }
+.project-visual.is-whole .drawing-note{ display: none; }
+.full-link{ margin-top: 10px; font-size: .95rem; }
 .drawing-note{ margin-top: 10px; font-size: .95rem; color: var(--muted); }
 .has-photo + .drawing-note{ display: none; }
 .project-body{ padding-block: 64px clamp(80px, 10vw, 136px); }
@@ -181,12 +186,18 @@ h2 + .row{ margin-top: clamp(40px, 5vw, 72px); border-top: 2px solid var(--ink);
 .project-body h2 + *{ margin-top: 16px; }
 .project-body > figure, .project-body > .gallery, .project-body > .table-scroll{ max-width: 1000px; }
 .project-body > figure, .project-body > .gallery, .project-body > .stats, .project-body > .table-scroll{ margin-block: 40px; }
+.project-body > figure.is-narrow{ max-width: 600px; }
+.project-body > figure.is-narrow:has(video){ max-width: 360px; }
 .project-body img, .project-body video{ width: 100%; }
 .project-body iframe{ width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .gallery{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
 .gallery:has(> :nth-child(4):last-child){ grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 .gallery img{ aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery.is-whole img{ aspect-ratio: auto; }
 figcaption{ margin-top: 8px; font-size: .95rem; color: var(--muted); }
+.project-body .legend{ display: flex; flex-wrap: wrap; gap: 4px 20px; max-width: none; margin: 10px 0 0; padding: 0; list-style: none; font-size: .95rem; }
+.project-body .legend li{ display: flex; align-items: center; gap: 8px; margin: 0; }
+.legend i{ flex: none; width: 22px; height: 3px; }
 .stats{ display: flex; flex-wrap: wrap; gap: 24px 64px; }
 .stats > div{ display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .stats dd{ font-size: clamp(2.8rem, 6vw, 4.5rem); font-weight: 800; font-stretch: 88%; letter-spacing: -.04em; line-height: 1; }

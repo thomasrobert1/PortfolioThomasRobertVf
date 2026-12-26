@@ -121,6 +121,7 @@
     'ui.back': 'Tous les projets',
     'ui.next': 'Projet suivant',
     'ui.drawingNote': 'Schéma de principe',
+    'ui.fullSize': 'Ouvrir le schéma en grand',
     'ui.notFound': 'Projet introuvable',
     'ui.notFoundText': 'Cette page n’existe pas ou a été déplacée.',
   };
@@ -140,6 +141,7 @@
     'ui.back': 'All projects',
     'ui.next': 'Next project',
     'ui.drawingNote': 'Schematic, not to scale',
+    'ui.fullSize': 'Open the diagram full size',
     'ui.notFound': 'Project not found',
     'ui.notFoundText': 'This page does not exist or has moved.',
   };

@@ -13,8 +13,12 @@
   const project = projects[index];
 
   const caption = (c) => (c ? `<figcaption>${pick(c)}</figcaption>` : '');
-  const image = (item) => `<figure data-media="${esc(item.src)}">
-      <img src="${esc(item.src)}" alt="${esc(pick(item.alt))}">${caption(item.caption)}
+  /* src peut être { en, fr } quand l'image contient du texte. narrow : petite image. */
+  const narrow = (item) => (item.narrow ? ' class="is-narrow"' : '');
+  /* Légende des courbes : une couleur et un nom. */
+  const legend = (l) => (l ? `<ul class="legend">${l.map((i) => `<li><i style="background:${esc(i.color)}"></i>${pick(i.text)}</li>`).join('')}</ul>` : '');
+  const image = (item) => `<figure${narrow(item)} data-media="${esc(pick(item.src))}">
+      <img src="${esc(pick(item.src))}" alt="${esc(pick(item.alt))}">${legend(item.legend)}${caption(item.caption)}
     </figure>`;
 
   const BLOCKS = {
@@ -28,9 +32,9 @@
       return `<figure class="bars"><p>${pick(b.title)}</p><dl>${b.items.map((i) => `<div><dt>${pick(i.label)}</dt><dd><i style="width:${(100 * i.value / max).toFixed(1)}%"></i><span>${pick(i.text)}</span></dd></div>`).join('')}</dl>${caption(b.caption)}</figure>`;
     },
     image,
-    gallery: (b) => `<div class="gallery">${b.items.map(image).join('')}</div>`,
-    video: (b) => `<figure data-media="${esc(b.src)}">
-        <video controls preload="metadata" src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''}></video>${caption(b.caption)}
+    gallery: (b) => `<div class="gallery${b.whole ? ' is-whole' : ''}">${b.items.map((i) => image({ legend: b.legend, ...i })).join('')}</div>`,
+    video: (b) => `<figure${narrow(b)} data-media="${esc(b.src)}">
+        <video controls playsinline preload="metadata" src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''}></video>${caption(b.caption)}
       </figure>`,
     embed: (b) => `<figure><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.id)}"
         title="${esc(pick(b.caption) || 'Video')}" loading="lazy" allowfullscreen></iframe>${caption(b.caption)}</figure>`,
@@ -81,7 +85,8 @@
         <p class="project-summary">${esc(pick(project.summary))}</p>
         <dl class="facts">${facts.map((f) => `<div><dt>${esc(pick(f.label))}</dt><dd>${esc(pick(f.value))}</dd></div>`).join('')}</dl>
       </div></header>
-      <div class="wrap project-visual">${visualHtml(project)}
+      <div class="wrap project-visual${project.cover && project.cover.whole ? ' is-whole' : ''}">${visualHtml(project)}
+        ${project.cover && project.cover.whole ? `<p class="full-link"><a href="${esc(pick(project.cover.src))}" target="_blank" rel="noopener">${t('ui.fullSize')}</a></p>` : ''}
         ${project.drawing ? `<p class="drawing-note">${t('ui.drawingNote')}</p>` : ''}</div>
       <article class="wrap project-body">
         ${(project.blocks || []).map((b) => (BLOCKS[b.type] ? BLOCKS[b.type](b) : '')).join('')}

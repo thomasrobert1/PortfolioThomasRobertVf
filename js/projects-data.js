@@ -13,7 +13,9 @@
      cover     { src, alt } : photo de couverture. Tant que le fichier n'existe
                pas, le schéma `drawing` (js/drawings.js) est affiché à la place.
                `fit: 'contain'` montre l'image entière au lieu de la recadrer
-               (`background` : couleur autour de l'image).
+               (`background` : couleur autour de l'image). src peut être { en, fr }.
+               `whole: true` : sur la page du projet, image entière en pleine
+               largeur, avec un lien pour l'ouvrir en grand (schémas détaillés).
      facts     [{ label, value }] : fiche affichée en haut de la page
      kind      nature du projet, en gras sur la carte (facultatif)
      Aucun rapport n'est proposé au téléchargement : on en tire les informations.
@@ -26,8 +28,11 @@
      { type: 'table', head: [...], rows: [[...], ...] }   dernière ligne en orange,
                sauf avec plain: true
      { type: 'bars', title, items: [{ label, value, text }], caption }
-     { type: 'image', src, alt, caption }
-     { type: 'gallery', items: [{ src, alt, caption }] }
+     { type: 'image', src, alt, caption }   src peut être { en, fr } ;
+               narrow: true = petite image (aussi pour une vidéo verticale)
+     { type: 'gallery', items: [{ src, alt, caption }] }   whole: true = images non recadrées
+               legend: [{ color, text }] = légende des courbes sous chaque image
+               (sur la galerie, ou sur une seule image)
      { type: 'video', src, poster, caption }
      { type: 'embed', id, caption }   (YouTube)
 
@@ -75,6 +80,11 @@ window.PROJECTS = [
         en: 'A helicon source makes a dense plasma with a radio-frequency antenna, but it struggles to start in very thin gas. Electron cyclotron resonance (ECR) starts more easily: the wave is tuned to the rate at which electrons spin around the magnetic field. Could both work in the same tube, on a single 140 MHz generator?',
         fr: 'Une source hélicon crée un plasma dense avec une antenne radiofréquence, mais elle s’amorce mal dans un gaz très raréfié. La résonance cyclotronique électronique (ECR) s’amorce plus facilement : l’onde est accordée à la fréquence de rotation des électrons autour du champ magnétique. Les deux peuvent-elles fonctionner dans le même tube, avec un seul générateur à 140 MHz ?',
       } },
+      { type: 'heading', text: { en: 'How we work', fr: 'Notre méthode' } },
+      { type: 'text', text: {
+        en: 'Six linked calculations follow the air from the intake to the thrust. The atmosphere changes with the Sun, the hour and the season, so we ran them on 240 cases: three levels of solar activity, four times of day, four dates and five latitudes.',
+        fr: 'Six calculs enchaînés suivent l’air depuis le collecteur jusqu’à la poussée. L’atmosphère varie avec le Soleil, l’heure et la saison. Nous les avons donc menés sur 240 cas : trois niveaux d’activité solaire, quatre heures de la journée, quatre dates et cinq latitudes.',
+      } },
       { type: 'heading', text: { en: 'What we have found so far', fr: 'Ce que nous avons établi à ce jour' } },
       { type: 'text', text: {
         en: 'We split the question into seven criteria and gave each one a verdict. ECR ignition looks good. The helicon regime does not: above 200 km, the air the satellite can collect is not enough to reach the plasma density it needs.',
@@ -101,11 +111,53 @@ window.PROJECTS = [
           [{ en: 'Fit in a 6U', fr: 'Intégration au 6U' }, { en: 'Unfavorable', fr: 'Défavorable' }, { en: 'The plasma would receive 13 to 23 W at best.', fr: 'Le plasma recevrait au mieux 13 à 23 W.' }],
           [{ en: '<strong>Conclusion</strong>', fr: '<strong>Conclusion</strong>' }, { en: '<strong>Not feasible as first imagined</strong>', fr: '<strong>Pas faisable sous la forme imaginée</strong>' }, { en: 'On a 6U, between 200 and 300 km.', fr: 'Sur un 6U, entre 200 et 300 km.' }],
         ] },
+      { type: 'image', src: { en: 'assets/img/projects/ecr-architecture-en.png', fr: 'assets/img/projects/ecr-architecture-fr.png' }, alt: { en: 'Diagram of the tube with its coils and antenna, above a curve of the magnetic field along the axis', fr: 'Schéma du tube avec ses bobines et son antenne, au-dessus de la courbe du champ magnétique le long de l’axe' }, caption: { en: 'The field profile that would serve both. Near the gas inlet, the field is weak and tuned for ECR. Further along, it rises to 59 mT for the helicon wave.', fr: 'Le profil de champ qui servirait aux deux. Près de l’arrivée de gaz, le champ est faible et accordé pour l’ECR. Plus loin, il monte à 59 mT pour l’onde hélicon.' } },
+      { type: 'heading', text: { en: 'Losses to the wall decide everything', fr: 'Tout se joue sur les pertes à la paroi' } },
+      { type: 'text', text: {
+        en: 'Every charged particle that touches the tube wall is lost, along with the energy spent to create it. We calculated the power the plasma needs for its thrust to balance the drag, for several levels of loss.',
+        fr: 'Chaque particule chargée qui touche la paroi du tube est perdue, avec l’énergie dépensée pour la créer. Nous avons calculé la puissance nécessaire au plasma pour que la poussée compense la traînée, selon le niveau de pertes.',
+      } },
+      { type: 'table', plain: true,
+        head: [{ en: 'Wall loss coefficient', fr: 'Coefficient de pertes à la paroi' }, { en: 'At 200 km', fr: 'À 200 km' }, { en: 'At 220 km', fr: 'À 220 km' }],
+        rows: [
+          [{ en: '0.03, strong magnetic confinement', fr: '0,03, fort confinement magnétique' }, '20 W', '12 W'],
+          [{ en: '0.10, the target for our tests', fr: '0,10, l’objectif de nos essais' }, '47 W', '30 W'],
+          [{ en: '0.20, moderate confinement', fr: '0,20, confinement modéré' }, '95 W', '69 W'],
+          [{ en: '0.35, value used in the earlier model', fr: '0,35, valeur du modèle précédent' }, '196 W', { en: 'No stable plasma', fr: 'Pas de plasma stable' }],
+        ] },
+      { type: 'text', text: {
+        en: 'A 6U satellite would leave 13 to 23 W for the plasma. The magnets matter too: coils would use 92 W on their own, so a flight version would need permanent magnets.',
+        fr: 'Un satellite 6U laisserait 13 à 23 W au plasma. Les aimants comptent aussi : des bobines consommeraient à elles seules 92 W, donc une version de vol demanderait des aimants permanents.',
+      } },
+      { type: 'heading', text: { en: 'Going back over the earlier model', fr: 'Reprendre le modèle précédent' } },
+      { type: 'text', text: {
+        en: 'We started from the model written by the 2025–2026 AM Space team and redid its calculations. Eight points changed. Among them:',
+        fr: 'Nous sommes partis du modèle de l’équipe AM Space 2025–2026 et nous en avons refait les calculs. Huit points ont changé. Parmi eux :',
+      } },
+      { type: 'list', items: [
+        { en: 'The side faces of the satellite were missing from the drag. They add about 30%.', fr: 'Les faces latérales du satellite manquaient dans la traînée. Elles ajoutent environ 30 %.' },
+        { en: 'Compression curves had been calculated for a 60 mm tube, not the 20 mm one.', fr: 'Les courbes de compression avaient été calculées pour un tube de 60 mm, et non de 20 mm.' },
+        { en: 'The magnetic mirror at the back holds electrons, not ions.', fr: 'Le miroir magnétique à l’arrière retient les électrons, et non les ions.' },
+        { en: 'The inertia of electrons sets a minimum plasma density for the helicon, and a higher frequency does not get around it.', fr: 'L’inertie des électrons impose à l’hélicon une densité minimale de plasma, qu’une fréquence plus élevée ne contourne pas.' },
+      ] },
+      { type: 'text', text: {
+        en: 'These corrections strengthen that team’s conclusion: in very low orbit, a helicon source alone is not enough.',
+        fr: 'Ces corrections renforcent la conclusion de cette équipe : en orbite très basse, une source hélicon seule ne suffit pas.',
+      } },
       { type: 'heading', text: { en: 'What stays open', fr: 'Ce qui reste ouvert' } },
       { type: 'text', text: {
         en: 'A simpler version could still work: ECR starts the plasma, and a wave sustains it at low density. It depends on how many particles are lost to the tube wall, the largest unknown in our model. Theory cannot settle it, so measuring those losses is the next step.',
         fr: 'Une version plus simple reste envisageable : l’ECR amorce le plasma, puis une onde l’entretient à basse densité. Tout dépend du nombre de particules perdues sur la paroi du tube, la plus grande inconnue de notre modèle. La théorie ne peut pas trancher : mesurer ces pertes est la prochaine étape.',
       } },
+      { type: 'heading', text: { en: 'Four tests to check it', fr: 'Quatre essais pour vérifier' } },
+      { type: 'table', plain: true,
+        head: [{ en: 'Test in argon', fr: 'Essai en argon' }, { en: 'What we look for', fr: 'Ce que nous cherchons' }],
+        rows: [
+          [{ en: '1. ECR signature', fr: '1. Signature ECR' }, { en: 'Absorption peaks at 4.3, 5.0 and 5.7 mT for 120, 140 and 160 MHz. This one comes first, because it can use the existing coils.', fr: 'Des maximums d’absorption à 4,3, 5,0 et 5,7 mT pour 120, 140 et 160 MHz. Il passe en premier, car il peut utiliser les bobines existantes.' }],
+          [{ en: '2. Losses to the wall', fr: '2. Pertes à la paroi' }, { en: 'A loss coefficient below 0.1, measured with a Langmuir probe.', fr: 'Un coefficient de pertes inférieur à 0,1, mesuré avec une sonde de Langmuir.' }],
+          [{ en: '3. The wave', fr: '3. L’onde' }, { en: 'How its phase changes along the axis, measured with a magnetic probe.', fr: 'L’évolution de sa phase le long de l’axe, mesurée avec une sonde magnétique.' }],
+          [{ en: '4. Helicon threshold', fr: '4. Seuil hélicon' }, { en: 'A change of regime near 4 × 10<sup>18</sup> electrons per cubic meter.', fr: 'Un changement de régime vers 4 × 10<sup>18</sup> électrons par mètre cube.' }],
+        ] },
       { type: 'heading', text: { en: 'What I do', fr: 'Ce que je fais' } },
       { type: 'list', items: [
         { en: 'Manage the project and its team of seven students.', fr: 'Je pilote le projet et son équipe de sept étudiants.' },
@@ -150,9 +202,10 @@ window.PROJECTS = [
       } },
       { type: 'heading', text: { en: 'What we inherit', fr: 'Ce dont nous héritons' } },
       { type: 'text', text: {
-        en: 'The 2025–2026 team went through three CAD versions before settling on this one.',
-        fr: 'L’équipe 2025–2026 est passée par trois versions CAO avant de retenir celle-ci.',
+        en: 'The 2025–2026 team went through three CAD versions. The first had a cooling channel in its base and a fixed coil wound around the shell. The second was simpler and narrower, which brought the coils closer to the plasma.',
+        fr: 'L’équipe 2025–2026 est passée par trois versions CAO. La première avait un canal de refroidissement dans sa base et une bobine fixe enroulée autour de la paroi. La deuxième, plus simple et plus étroite, a rapproché les bobines du plasma.',
       } },
+      { type: 'image', src: 'assets/img/projects/helicon-prototype-versions.jpg', alt: { en: 'Sections of the first and second versions of the thruster', fr: 'Coupes de la première et de la deuxième version du propulseur' }, caption: { en: 'First version above, second version below', fr: 'La première version en haut, la deuxième en bas' } },
       { type: 'image', src: 'assets/img/projects/helicon-prototype-section.jpg', alt: { en: 'Section view of the thruster: quartz tube, outer shell, coils and threaded gas inlet', fr: 'Vue en coupe du propulseur : tube de quartz, paroi externe, bobines et arrivée de gaz filetée' }, caption: { en: 'Section of the final version. The gas enters on the left and the plasma leaves on the right.', fr: 'Coupe de la version finale. Le gaz entre à gauche, le plasma sort à droite.' } },
       { type: 'list', items: [
         { en: '<strong>Quartz tube</strong>, 150 mm long and 20 mm inside. It lets the radio wave through and withstands heat.', fr: '<strong>Tube de quartz</strong> de 150 mm de long et 20 mm de diamètre intérieur. Il laisse passer l’onde radio et résiste à la chaleur.' },
@@ -163,7 +216,24 @@ window.PROJECTS = [
       { type: 'gallery', items: [
         { src: 'assets/img/projects/helicon-prototype-antenna.jpg', alt: { en: 'Copper antenna with two saddle-shaped loops', fr: 'Antenne en cuivre à deux boucles en forme de selle' }, caption: { en: 'The Nagoya III antenna, bent from copper tube', fr: 'L’antenne Nagoya III, en tube de cuivre plié' } },
         { src: 'assets/img/projects/helicon-prototype-stand.jpg', alt: { en: 'An earlier version of the thruster on its four-legged frame', fr: 'Une version précédente du propulseur sur son bâti à quatre pieds' }, caption: { en: 'The second version on its frame, shaped by topology optimization', fr: 'La deuxième version sur son bâti, dessiné par optimisation topologique' } },
+        { src: 'assets/img/projects/helicon-prototype-seal.jpg', alt: { en: 'Section of the clamping ring, with a flat seal, a round seal and a thread', fr: 'Coupe de la bague de serrage, avec un joint plat, un joint torique et un filetage' }, caption: { en: 'The sealing detail: a flat seal printed in flexible TPU, and a round Viton seal', fr: 'Le détail de l’étanchéité : un joint plat imprimé en TPU souple et un joint torique en Viton' } },
       ] },
+      { type: 'heading', text: { en: 'The magnetic field', fr: 'Le champ magnétique' } },
+      { type: 'text', text: {
+        en: 'Three coils surround the tube. The team simulated them in COMSOL to choose the number of turns and the current: 200 turns at 3 A at the back, 200 turns at 2 A in the middle, and 50 turns at 2 A at the front.',
+        fr: 'Trois bobines entourent le tube. L’équipe les a simulées sous COMSOL pour choisir le nombre de spires et le courant : 200 spires à 3 A à l’arrière, 200 spires à 2 A au milieu et 50 spires à 2 A à l’avant.',
+      } },
+      { type: 'image', narrow: true, src: { en: 'assets/img/projects/helicon-prototype-field-en.png', fr: 'assets/img/projects/helicon-prototype-field-fr.png' }, alt: { en: 'Color map of the magnetic field with its field lines, strongest at the back of the tube', fr: 'Carte en couleurs du champ magnétique et de ses lignes, le plus intense à l’arrière du tube' }, caption: { en: 'The simulated field, in gauss (10 G = 1 mT). The tube stands upright on the left, with its back at the bottom. Simulation: AM Space team, 2025–2026.', fr: 'Le champ simulé, en gauss (10 G = 1 mT). Le tube est à la verticale à gauche, l’arrière en bas. Simulation : équipe AM Space 2025–2026.' } },
+      { type: 'heading', text: { en: 'From the generator to the antenna', fr: 'Du générateur à l’antenne' } },
+      { type: 'table', plain: true,
+        head: [{ en: 'Stage', fr: 'Étage' }, { en: 'Planned values', fr: 'Valeurs prévues' }],
+        rows: [
+          [{ en: 'Signal source', fr: 'Source' }, { en: '13.56 MHz, a few milliwatts', fr: '13,56 MHz, quelques milliwatts' }],
+          [{ en: 'Preamplifier', fr: 'Préamplificateur' }, { en: '2 to 3 W', fr: '2 à 3 W' }],
+          [{ en: 'Power amplifier', fr: 'Amplificateur de puissance' }, { en: '50 W continuous, 100 W peak', fr: '50 W en continu, 100 W en crête' }],
+          [{ en: 'Matching box', fr: 'Boîte d’accord' }, { en: 'Two adjustable capacitors and two coils. The capacitors have to withstand more than 500 V.', fr: 'Deux condensateurs réglables et deux bobines. Les condensateurs doivent supporter plus de 500 V.' }],
+          [{ en: 'Antenna', fr: 'Antenne' }, { en: '1 mm copper tube, 50 mm long, 24 mm inside. A coolant can flow through it.', fr: 'Tube de cuivre de 1 mm, longueur 50 mm, diamètre intérieur 24 mm. Un fluide peut y circuler pour le refroidir.' }],
+        ] },
       { type: 'heading', text: { en: 'What starts in January 2027', fr: 'Ce qui commence en janvier 2027' } },
       { type: 'list', items: [
         { en: 'Finish the mechanical assembly of the thruster.', fr: 'Terminer l’assemblage mécanique du propulseur.' },
@@ -172,9 +242,10 @@ window.PROJECTS = [
         { en: 'Aim for a first plasma in argon, then characterize it.', fr: 'Viser un premier plasma en argon, puis le caractériser.' },
         { en: 'Prepare the project for C’Space 2027, the CNES student event.', fr: 'Préparer le projet pour le C’Space 2027, l’événement étudiant du CNES.' },
       ] },
+      { type: 'image', narrow: true, src: { en: 'assets/img/projects/helicon-prototype-bench-en.png', fr: 'assets/img/projects/helicon-prototype-bench-fr.png' }, alt: { en: 'Diagram of a four-way cross linking the thruster, a pressure gauge, a window and a pump', fr: 'Schéma d’une croix à quatre voies reliant le propulseur, une jauge de pression, une vitre et une pompe' }, caption: { en: 'The planned vacuum bench: a four-way aluminum cross. The camera looks straight into the plasma through the window.', fr: 'Le banc sous vide prévu : une croix en aluminium à quatre voies. La caméra regarde le plasma de face à travers la vitre.' } },
       { type: 'text', text: {
-        en: 'This is a learning prototype. The pump planned for the bench goes down to about 5 Pa, far above the pressure met in orbit. The tests will validate the mechanics, the antenna and the power chain, not the performance in flight.',
-        fr: 'C’est un prototype d’apprentissage. La pompe prévue pour le banc descend à environ 5 Pa, bien au-dessus de la pression rencontrée en orbite. Les essais valideront la mécanique, l’antenne et l’alimentation, pas les performances en vol.',
+        en: 'This is a learning prototype. The pump planned for the bench goes down to about 5 Pa, far above the pressure met in orbit. The tests will validate the mechanics, the antenna and the power chain, not the performance in flight. How to measure the thrust is still to be decided.',
+        fr: 'C’est un prototype d’apprentissage. La pompe prévue pour le banc descend à environ 5 Pa, bien au-dessus de la pression rencontrée en orbite. Les essais valideront la mécanique, l’antenne et l’alimentation, pas les performances en vol. La méthode de mesure de la poussée reste à choisir.',
       } },
       { type: 'gallery', items: [
         { src: 'assets/img/projects/helicon-prototype-1.jpg', alt: { en: 'Mechanical assembly', fr: 'Assemblage mécanique' }, caption: { en: 'Mechanical assembly', fr: 'Assemblage mécanique' } },
@@ -195,7 +266,7 @@ window.PROJECTS = [
     },
     role: { en: 'Research intern', fr: 'Stagiaire de recherche' },
     dates: { en: 'July 2026', fr: 'Juillet 2026' },
-    cover: { src: 'assets/img/projects/lam-cover.jpg', alt: { en: 'The reorganized component storage', fr: 'Le stockage des composants réorganisé' } },
+    cover: { src: 'assets/img/projects/lam-cover.jpg', alt: { en: 'Optical mounts and mechanical parts spread out on a sorting table', fr: 'Montures optiques et pièces mécaniques étalées sur une table de tri' } },
     facts: [
       { label: { en: 'Context', fr: 'Contexte' }, value: { en: 'Internship, Marseille Astrophysics Laboratory (LAM)', fr: 'Stage, Laboratoire d’Astrophysique de Marseille (LAM)' } },
       { label: { en: 'Status', fr: 'Statut' }, value: { en: 'Completed', fr: 'Terminé' } },
@@ -203,27 +274,48 @@ window.PROJECTS = [
     blocks: [
       { type: 'stats', items: [
         { value: { en: '1,200', fr: '1 200' }, label: { en: 'components inventoried', fr: 'composants inventoriés' } },
-        { value: '300', label: { en: 'references', fr: 'références' } },
+        { value: '300+', label: { en: 'references', fr: 'références' } },
       ] },
       { type: 'heading', text: { en: 'The problem', fr: 'Le problème' } },
       { type: 'text', text: {
-        en: 'The laboratory designs instruments for space missions and ground-based telescopes. One department needed a reliable record of its components, some of them sensitive and expensive, and a way to find them.',
-        fr: 'Le laboratoire conçoit des instruments pour des missions spatiales et des télescopes au sol. Un service avait besoin d’un état fiable de ses composants, dont certains sensibles et coûteux, et d’un moyen de les retrouver.',
+        en: 'The laboratory designs instruments for space missions and ground-based telescopes. One department needed a reliable record of its components, some of them sensitive and expensive, and a way to find them. Until then, parts were stored and borrowed with no shared system.',
+        fr: 'Le laboratoire conçoit des instruments pour des missions spatiales et des télescopes au sol. Un service avait besoin d’un état fiable de ses composants, dont certains sensibles et coûteux, et d’un moyen de les retrouver. Jusque-là, les pièces étaient rangées et empruntées sans système commun.',
       } },
-      { type: 'heading', text: { en: 'What I did', fr: 'Ce que j’ai fait' } },
+      { type: 'heading', text: { en: 'Choosing the tool', fr: 'Choisir l’outil' } },
+      { type: 'text', text: {
+        en: 'The team wanted something free and easy to use, with data it could export at any time. I compared a shared Excel file, Airtable and a custom website. I first built a demo in Airtable, which helped to pin down what people needed, but it is a paid service run by an outside company. I then built the website, with the help of AI coding assistants.',
+        fr: 'L’équipe voulait un outil gratuit, simple, avec des données exportables à tout moment. J’ai comparé un fichier Excel partagé, Airtable et un site sur mesure. J’ai d’abord monté une démonstration sur Airtable, qui a aidé à préciser les besoins, mais c’est un service payant géré par une entreprise extérieure. J’ai donc développé le site, avec l’aide d’assistants de code IA.',
+      } },
+      { type: 'image', src: 'assets/img/projects/lam-tool.png', alt: { en: 'The inventory page of the web tool, with search, filters and a list of components', fr: 'La page d’inventaire de l’outil web, avec recherche, filtres et liste de composants' }, caption: { en: 'The inventory page. Each reference has its location, quantity, price and availability. The interface was later translated into English.', fr: 'La page d’inventaire. Chaque référence a son emplacement, sa quantité, son prix et sa disponibilité. L’interface a ensuite été traduite en anglais.' } },
       { type: 'list', items: [
-        { en: 'Inventoried, quantified and characterized every component.', fr: 'Inventorié, quantifié et caractérisé chaque composant.' },
-        { en: 'Developed a web-based inventory system with an integrated database.', fr: 'Développé un système d’inventaire web avec base de données intégrée.' },
-        { en: 'Redesigned the storage layout, then labeled and secured it.', fr: 'Repensé l’agencement du stockage, puis étiqueté et sécurisé l’ensemble.' },
+        { en: '<strong>Inventory.</strong> Search and filters, with a link to the supplier’s page for Thorlabs parts.', fr: '<strong>Inventaire.</strong> Recherche et filtres, avec un lien vers la page du fournisseur pour les pièces Thorlabs.' },
+        { en: '<strong>Loans.</strong> A calendar to borrow a part, and a history of who had what.', fr: '<strong>Emprunts.</strong> Un calendrier pour réserver une pièce, et un historique pour savoir qui l’a eue.' },
+        { en: '<strong>Management.</strong> The team adds or removes categories, locations and members itself.', fr: '<strong>Gestion.</strong> L’équipe ajoute ou retire elle-même des catégories, des emplacements et des membres.' },
+        { en: '<strong>Backup.</strong> One click exports the whole database to a CSV file.', fr: '<strong>Sauvegarde.</strong> Un clic exporte toute la base dans un fichier CSV.' },
       ] },
+      { type: 'heading', text: { en: 'Sorting 1,200 components', fr: 'Trier 1 200 composants' } },
+      { type: 'text', text: {
+        en: 'I emptied the cabinets onto two large tables and grouped the parts by type. Lenses and mirrors came first: a fingerprint can damage them for good, and many were no longer in their own box. For translation stages with no reference, I measured the travel and wrote it on a label.',
+        fr: 'J’ai vidé les armoires sur deux grandes tables et regroupé les pièces par type. D’abord les lentilles et les miroirs : une trace de doigt peut les abîmer définitivement, et beaucoup n’étaient plus dans leur boîte. Pour les platines de translation sans référence, j’ai mesuré la course et je l’ai notée sur une étiquette.',
+      } },
+      { type: 'text', text: {
+        en: 'I then redesigned the storage. All the optics now share one cabinet. Every shelf has a code that gives the room, the cabinet and the level, and QR codes in both rooms open the tool.',
+        fr: 'J’ai ensuite repensé le rangement. Toutes les optiques sont maintenant dans une seule armoire. Chaque étagère porte un code qui donne la salle, l’armoire et le niveau, et des QR codes dans les deux salles ouvrent l’outil.',
+      } },
       { type: 'gallery', items: [
-        { src: 'assets/img/projects/lam-tool.png', alt: { en: 'The inventory web tool', fr: 'L’outil web d’inventaire' }, caption: { en: 'The inventory tool', fr: 'L’outil d’inventaire' } },
-        { src: 'assets/img/projects/lam-storage.jpg', alt: { en: 'The labeled storage', fr: 'Le stockage étiqueté' }, caption: { en: 'The storage after reorganization', fr: 'Le stockage après réorganisation' } },
+        { src: 'assets/img/projects/lam-sorting.jpg', alt: { en: 'Lens boxes, posts and mounts sorted on a table', fr: 'Boîtes de lentilles, tiges et montures triées sur une table' }, caption: { en: 'Sorting: each optic goes back in its box', fr: 'Le tri : chaque optique retrouve sa boîte' } },
+        { src: 'assets/img/projects/lam-storage.jpg', alt: { en: 'Cabinet with labeled shelves and rows of lens boxes', fr: 'Armoire aux étagères étiquetées, avec des rangées de boîtes de lentilles' }, caption: { en: 'The optics cabinet, with its shelf codes in red', fr: 'L’armoire des optiques, avec ses codes d’étagère en rouge' } },
+        { src: 'assets/img/projects/lam-shelves.jpg', alt: { en: 'Cabinet of mounts and translation stages lined up on shelves', fr: 'Armoire de montures et de platines alignées sur des étagères' }, caption: { en: 'Mounts and translation stages', fr: 'Les montures et les platines' } },
       ] },
+      { type: 'heading', text: { en: 'The result', fr: 'Le résultat' } },
+      { type: 'text', text: {
+        en: 'The work was planned for five weeks. I finished in four, and nothing was broken.',
+        fr: 'Le travail était prévu sur cinq semaines. Je l’ai terminé en quatre, sans rien casser.',
+      } },
       { type: 'heading', text: { en: 'What it led to', fr: 'Ce que cela a déclenché' } },
       { type: 'text', text: {
-        en: 'Alongside this work I learned about the laboratory’s research on adaptive optics. It is the reason I started building <a href="project.html?id=telescope-127mm">my own telescope</a>.',
-        fr: 'En parallèle, j’ai découvert les recherches du laboratoire en optique adaptative. C’est ce qui m’a poussé à construire <a href="project.html?id=telescope-127mm">mon propre télescope</a>.',
+        en: 'Alongside this work I learned about the laboratory’s research on adaptive optics. Telescopes use deformable mirrors to correct the blur caused by the atmosphere: to a mechanical engineer, that is a control system. It is the reason I started building <a href="project.html?id=telescope-127mm">my own telescope</a>, and it led me to AM Space.',
+        fr: 'En parallèle, j’ai découvert les recherches du laboratoire en optique adaptative. Des miroirs déformables y corrigent le flou causé par l’atmosphère : pour un mécanicien, c’est un système asservi. C’est ce qui m’a poussé à construire <a href="project.html?id=telescope-127mm">mon propre télescope</a>, et ce qui m’a mené vers AM Space.',
       } },
     ],
   },
@@ -250,6 +342,15 @@ window.PROJECTS = [
         { value: '3:1', label: { en: 'speed reduction', fr: 'de réduction' } },
         { value: { en: '16,000 h', fr: '16 000 h' }, label: { en: 'required life', fr: 'de durée de vie exigée' } },
       ] },
+      { type: 'heading', text: { en: 'From a diagram to a drawing', fr: 'D’un schéma à un plan' } },
+      { type: 'text', text: {
+        en: 'The brief gave a power, a speed and a life, but not the machine to be driven. We assumed heavy shocks, so that the reducer could be coupled to almost anything. The design then moved forward in steps, each one more detailed than the last.',
+        fr: 'Le cahier des charges donnait une puissance, une vitesse et une durée de vie, mais pas la machine à entraîner. Nous avons supposé des chocs importants, pour que le réducteur puisse être accouplé à presque tout. La conception a ensuite avancé par étapes, de plus en plus détaillées.',
+      } },
+      { type: 'gallery', whole: true, items: [
+        { src: 'assets/img/projects/reducer-schematic.jpg', alt: { en: 'Kinematic diagram of the reducer, with two shafts and four bearings', fr: 'Schéma technologique du réducteur, avec deux arbres et quatre roulements' }, caption: { en: 'Step 1. The working principle: two shafts, four bearings, two seals', fr: 'Étape 1. Le principe : deux arbres, quatre roulements, deux joints' } },
+        { src: { en: 'assets/img/projects/reducer-outline-en.jpg', fr: 'assets/img/projects/reducer-outline-fr.jpg' }, alt: { en: 'Simplified outline of the housing with its oil plugs and level indicator', fr: 'Contour simplifié du carter, avec ses bouchons et son indicateur de niveau' }, caption: { en: 'Step 2. The outline: gears stacked to save floor space, and access to the oil', fr: 'Étape 2. Le contour : des roues superposées pour gagner de la place au sol, et un accès à l’huile' } },
+      ] },
       { type: 'heading', text: { en: 'The choices that shaped it', fr: 'Les choix qui l’ont façonné' } },
       { type: 'text', text: {
         en: 'We ranked the criteria first: life, then size, then cost. Each choice below follows from that order.',
@@ -261,7 +362,9 @@ window.PROJECTS = [
         { en: '<strong>A cast aluminum housing closed by a cover</strong>, in two parts to make assembly easier.', fr: '<strong>Un carter en aluminium moulé fermé par un couvercle</strong>, en deux parties pour faciliter le montage.' },
         { en: '<strong>Splash lubrication.</strong> The large gear dips into the oil and carries it to the teeth, with no pump.', fr: '<strong>Une lubrification par barbotage.</strong> La grande roue trempe dans l’huile et l’amène aux dents, sans pompe.' },
       ] },
-      { type: 'image', src: 'assets/img/projects/reducer-section.jpg', alt: { en: 'Color-coded section of the reducer: cover in blue, housing in red, large gear in green, four ball bearings', fr: 'Coupe colorée du réducteur : couvercle en bleu, carter en rouge, grande roue en vert, quatre roulements à billes' }, caption: { en: 'Preliminary design. Cover in blue, housing in red, large gear in green. Input shaft at the top, output shaft below.', fr: 'Avant-projet. Couvercle en bleu, carter en rouge, grande roue en vert. Arbre d’entrée en haut, arbre de sortie en dessous.' } },
+      { type: 'image', src: 'assets/img/projects/reducer-section.jpg', alt: { en: 'Color-coded section of the reducer: cover in blue, housing in red, large gear in green, four ball bearings', fr: 'Coupe colorée du réducteur : couvercle en bleu, carter en rouge, grande roue en vert, quatre roulements à billes' }, caption: { en: 'Step 3. Preliminary design. Cover in blue, housing in red, large gear in green. Input shaft at the top, output shaft below.', fr: 'Étape 3. L’avant-projet. Couvercle en bleu, carter en rouge, grande roue en vert. Arbre d’entrée en haut, arbre de sortie en dessous.' } },
+      { type: 'image', src: { en: 'assets/img/projects/reducer-assembly-en.png', fr: 'assets/img/projects/reducer-assembly-fr.png' }, alt: { en: 'Assembly drawing: front view with the cover removed, and full section', fr: 'Plan d’ensemble : vue de face sans le couvercle, et coupe complète' }, caption: { en: 'Step 4. Extract from the assembly drawing, March 2026', fr: 'Étape 4. Extrait du plan d’ensemble, mars 2026' } },
+      { type: 'image', src: 'assets/img/projects/reducer-3d.jpg', alt: { en: '3D model of the gear reducer', fr: 'Modèle 3D du réducteur' }, caption: { en: 'The finished 3D model', fr: 'Le modèle 3D terminé' } },
       { type: 'heading', text: { en: 'The sizing', fr: 'Le dimensionnement' } },
       { type: 'table', plain: true,
         head: [{ en: 'Part', fr: 'Élément' }, { en: 'Result', fr: 'Résultat' }],
@@ -269,8 +372,10 @@ window.PROJECTS = [
           [{ en: 'Gears', fr: 'Engrenages' }, { en: '17 and 51 teeth, 3 mm module, 31 mm wide, surface-hardened 42CrMo4 steel', fr: '17 et 51 dents, module de 3 mm, largeur de 31 mm, acier 42CrMo4 durci en surface' }],
           [{ en: 'Allowable power', fr: 'Puissance admissible' }, { en: '12.5 kW, for 10 kW required', fr: '12,5 kW, pour 10 kW demandés' }],
           [{ en: 'Torque', fr: 'Couple' }, { en: '63.7 N·m at the input, 191 N·m at the output', fr: '63,7 N·m en entrée, 191 N·m en sortie' }],
-          [{ en: 'Shafts', fr: 'Arbres' }, { en: 'Combined bending and torsion, Tresca criterion', fr: 'Flexion et torsion combinées, critère de Tresca' }],
-          [{ en: 'Housing', fr: 'Carter' }, { en: 'Aluminum-silicon alloy, 5 mm walls', fr: 'Alliage aluminium-silicium, parois de 5 mm' }],
+          [{ en: 'Shafts', fr: 'Arbres' }, { en: 'Combined bending and torsion, Tresca criterion, safety factor of 10', fr: 'Flexion et torsion combinées, critère de Tresca, coefficient de sécurité de 10' }],
+          [{ en: 'Bearings', fr: 'Roulements' }, { en: 'SKF 6007 at the input, 61907 at the output, both for 35 mm shafts', fr: 'SKF 6007 en entrée, 61907 en sortie, pour des arbres de 35 mm' }],
+          [{ en: 'Housing', fr: 'Carter' }, { en: 'Aluminum-silicon alloy, 5 mm walls, closed by 9 screws and 2 locating pins', fr: 'Alliage aluminium-silicium, parois de 5 mm, fermé par 9 vis et 2 pions de centrage' }],
+          [{ en: 'Lubrication', fr: 'Lubrification' }, { en: '0.64 L of oil, lip seals on both shafts', fr: '0,64 L d’huile, joints à lèvre sur les deux arbres' }],
         ] },
       { type: 'heading', text: { en: 'My part', fr: 'Ma part' } },
       { type: 'text', text: {
@@ -297,7 +402,7 @@ window.PROJECTS = [
     dates: { en: '2026 to present', fr: 'Depuis 2026' },
     cover: { src: 'assets/img/projects/telescope-cover.png', fit: 'contain', background: '#f1f1f0', alt: { en: 'CAD model of the telescope: segmented tube, lens hood and right-angle eyepiece', fr: 'Modèle CAO du télescope : tube en tronçons, pare-buée et oculaire coudé' } },
     facts: [
-      { label: { en: 'Tools', fr: 'Outils' }, value: { en: 'CATIA V5, 3D printing', fr: 'CATIA V5, impression 3D' } },
+      { label: { en: 'Tools', fr: 'Outils' }, value: { en: 'CATIA V5, Python (CadQuery), CalculiX, 3D printing', fr: 'CATIA V5, Python (CadQuery), CalculiX, impression 3D' } },
       { label: { en: 'Status', fr: 'Statut' }, value: { en: 'Design complete, printing planned for January 2027', fr: 'Conception terminée, impression prévue en janvier 2027' } },
     ],
     blocks: [
@@ -306,27 +411,62 @@ window.PROJECTS = [
         en: 'I could have bought a telescope. Building one means choosing every component, understanding what each does to the image, and ending up with an instrument adapted to what I want to see: the planets.',
         fr: 'J’aurais pu acheter un télescope. Le construire oblige à choisir chaque composant, à comprendre son effet sur l’image, et à obtenir un instrument adapté à ce que je veux voir : les planètes.',
       } },
-      { type: 'heading', text: { en: 'Design choices', fr: 'Choix de conception' } },
-      { type: 'list', items: [
-        { en: '<strong>127 mm achromatic doublet.</strong> Two glasses paired to limit color fringing, a real concern on bright planets.', fr: '<strong>Doublet achromatique de 127 mm.</strong> Deux verres associés pour limiter les franges colorées, un vrai sujet sur les planètes brillantes.' },
-        { en: '<strong>Barlow lens.</strong> Extends the focal length, so the planet appears larger.', fr: '<strong>Lentille de Barlow.</strong> Elle allonge la focale, et la planète paraît plus grande.' },
-        { en: '<strong>90° eyepiece.</strong> Comfortable for long sessions on objects high in the sky.', fr: '<strong>Oculaire coudé à 90°.</strong> Plus confortable pour observer longtemps des objets hauts dans le ciel.' },
-        { en: '<strong>Astronomy camera.</strong> For high-resolution planetary imaging.', fr: '<strong>Caméra astronomique.</strong> Pour l’imagerie planétaire à haute résolution.' },
+      { type: 'image', src: 'assets/img/projects/telescope-lenses.jpg', alt: { en: 'The two second-hand lenses', fr: 'Les deux lentilles d’occasion' }, caption: { en: 'The starting point: two second-hand lenses, with no mount', fr: 'Le point de départ : deux lentilles d’occasion, sans monture' } },
+      { type: 'heading', text: { en: 'The instrument', fr: 'L’instrument' } },
+      { type: 'stats', items: [
+        { value: '72×', label: { en: 'magnification', fr: 'grossissement' } },
+        { value: { en: '4.3 kg', fr: '4,3 kg' }, label: { en: 'estimated mass, 1.31 m long', fr: 'de masse estimée, pour 1,31 m de long' } },
+        { value: '20', label: { en: 'printed parts to check and assemble', fr: 'pièces imprimées à vérifier et assembler' } },
       ] },
+      { type: 'image', src: { en: 'assets/img/projects/telescope-section-en.png', fr: 'assets/img/projects/telescope-section-fr.png' }, alt: { en: 'Lengthwise section of the telescope with the cone of light, from the lenses to the eyepiece', fr: 'Coupe du télescope dans sa longueur avec le cône de lumière, des lentilles à l’oculaire' }, caption: { en: 'Section of the telescope, in millimeters. The light enters on the left and narrows down to the mirror, in beige.', fr: 'Coupe du télescope, en millimètres. La lumière entre à gauche et se resserre jusqu’au miroir, en beige.' } },
+      { type: 'list', items: [
+        { en: '<strong>Two paired lenses.</strong> Their glasses are chosen to limit color fringing. A violet halo will remain on bright planets, which a yellow filter reduces.', fr: '<strong>Deux lentilles associées.</strong> Leurs verres sont choisis pour limiter les franges colorées. Un halo violet restera sur les planètes brillantes, qu’un filtre jaune atténue.' },
+        { en: '<strong>Five printed sections.</strong> The tube is too long for a printer, so it is made of five pieces of 176 mm in black PETG, glued and screwed.', fr: '<strong>Cinq tronçons imprimés.</strong> Le tube est trop long pour une imprimante : il est fait de cinq pièces de 176 mm en PETG noir, collées et vissées.' },
+        { en: '<strong>Four conical baffles.</strong> They stop stray light, and their 45° slope prints without supports.', fr: '<strong>Quatre diaphragmes coniques.</strong> Ils arrêtent la lumière parasite, et leur pente à 45° s’imprime sans support.' },
+        { en: '<strong>A mirror at 45°.</strong> It sends the image upward, which is more comfortable for objects high in the sky.', fr: '<strong>Un miroir à 45°.</strong> Il renvoie l’image vers le haut, plus confortable pour les objets hauts dans le ciel.' },
+        { en: '<strong>A homemade eyepiece.</strong> Two small lens pairs facing each other, on the Plössl layout, with a 16.7 mm focal length.', fr: '<strong>Un oculaire fait maison.</strong> Deux petits doublets face à face, sur le principe de Plössl, pour une focale de 16,7 mm.' },
+      ] },
+      { type: 'image', narrow: true, src: { en: 'assets/img/projects/telescope-eyepiece-en.png', fr: 'assets/img/projects/telescope-eyepiece-fr.png' }, alt: { en: 'Section of the eyepiece, from the mirror at the bottom to the eyecup at the top', fr: 'Coupe de l’oculaire, du miroir en bas à l’œilleton en haut' }, caption: { en: 'The eyepiece, from the mirror to the eye. A thread moves it to set the focus.', fr: 'L’oculaire, du miroir à l’œil. Un filetage le déplace pour faire la mise au point.' } },
       { type: 'gallery', items: [
         { src: 'assets/img/projects/telescope-build.jpg', alt: { en: 'The telescope during assembly', fr: 'Le télescope en cours d’assemblage' }, caption: { en: 'Assembly', fr: 'Assemblage' } },
         { src: 'assets/img/projects/telescope-first-light.jpg', alt: { en: 'First image taken through the telescope', fr: 'Première image prise avec le télescope' }, caption: { en: 'First image', fr: 'Première image' } },
       ] },
+      { type: 'heading', text: { en: 'A tenth of a millimeter', fr: 'Un dixième de millimètre' } },
+      { type: 'text', text: {
+        en: 'With the two lenses perfectly aligned, the image would be almost as sharp as theory allows. Shift one of them sideways and the quality drops fast.',
+        fr: 'Avec deux lentilles parfaitement alignées, l’image serait presque aussi nette que la théorie le permet. Il suffit d’en décaler une sur le côté pour que la qualité chute.',
+      } },
+      { type: 'bars',
+        title: { en: 'Image quality (Strehl ratio, 1 = perfect) when one lens is off-center', fr: 'Qualité de l’image (rapport de Strehl, 1 = parfaite) quand une lentille est décentrée' },
+        items: [
+          { label: { en: 'Aligned', fr: 'Alignée' }, value: 0.95, text: { en: '0.95', fr: '0,95' } },
+          { label: { en: '0.1 mm', fr: '0,1 mm' }, value: 0.87, text: { en: '0.87', fr: '0,87' } },
+          { label: { en: '0.2 mm', fr: '0,2 mm' }, value: 0.66, text: { en: '0.66', fr: '0,66' } },
+          { label: { en: '0.3 mm', fr: '0,3 mm' }, value: 0.41, text: { en: '0.41', fr: '0,41' } },
+        ],
+        caption: { en: 'Calculated in green light, at 546 nm.', fr: 'Calcul en lumière verte, à 546 nm.' } },
+      { type: 'text', text: {
+        en: 'My first lens holder left a 0.3 mm gap around the glass, which could put the lenses 0.6 mm out of line. I dropped it. In the new one, both lenses rest on two flat pads and a block of foam pushes them down, so they line up even if the printed part is slightly off.',
+        fr: 'Mon premier barillet laissait 0,3 mm de jeu autour du verre, de quoi décaler les lentilles de 0,6 mm. Je l’ai abandonné. Dans le nouveau, les deux lentilles reposent sur deux appuis plans et une mousse les y maintient : elles restent alignées même si la pièce imprimée n’est pas parfaite.',
+      } },
+      { type: 'image', src: { en: 'assets/img/projects/telescope-objective-en.png', fr: 'assets/img/projects/telescope-objective-fr.png' }, alt: { en: 'Half section of the lens holder with its rings, screws and shims', fr: 'Demi-coupe du barillet avec ses bagues, ses vis et ses cales' }, caption: { en: 'Half section of the lens holder. Three pull screws and three push screws set its tilt.', fr: 'Demi-coupe du barillet. Trois vis tirantes et trois vis poussantes règlent son inclinaison.' } },
       { type: 'heading', text: { en: 'What the calculations changed', fr: 'Ce que les calculs ont changé' } },
+      { type: 'list', items: [
+        { en: '<strong>Temperature is the real problem.</strong> A 20&nbsp;°C change moves the focus by 1.4 mm, fourteen times the tolerance. The eyepiece corrects it in about two turns, but the focus will need checking during the night.', fr: '<strong>Le vrai problème est la température.</strong> Un écart de 20&nbsp;°C déplace le foyer de 1,4 mm, quatorze fois la tolérance. L’oculaire le corrige en deux tours environ, mais il faudra vérifier la mise au point pendant la nuit.' },
+        { en: '<strong>Bending is not.</strong> A finite element model of 91,000 elements gives a tilt of 3 arcminutes at most, with no visible effect.', fr: '<strong>La flexion n’en est pas un.</strong> Un modèle éléments finis de 91 000 éléments donne une inclinaison de 3 minutes d’arc au plus, sans effet visible.' },
+        { en: '<strong>The mirror is a little small.</strong> At 25.4 mm, it dims the edge of the view by about 40% in one direction.', fr: '<strong>Le miroir est un peu petit.</strong> Avec 25,4 mm, il assombrit le bord du champ d’environ 40 % dans une direction.' },
+      ] },
       { type: 'text', text: {
-        en: 'I checked how the tube behaves outdoors. Its bending has no visible effect on the image, but a 20&nbsp;°C change shifts the focus by about 1.4 mm. The focuser therefore has to absorb thermal drift.',
-        fr: 'J’ai vérifié le comportement du tube en extérieur. Sa flexion n’a pas d’effet visible sur l’image, mais un écart de 20&nbsp;°C déplace le foyer d’environ 1,4 mm. Le porte-oculaire doit donc absorber cette dérive thermique.',
+        en: 'The parts are generated by a script from a single list of dimensions. Change one, and the whole model follows. The script then checks the assembly, down to its 45 screws.',
+        fr: 'Les pièces sont générées par un script à partir d’une seule liste de cotes. Si l’une change, tout le modèle suit. Le script contrôle ensuite l’assemblage, jusqu’à ses 45 vis.',
       } },
-      { type: 'heading', text: { en: 'The hard part', fr: 'La difficulté' } },
-      { type: 'text', text: {
-        en: 'Designing the tube is easier than aligning the optics. Most of the remaining work is alignment and calibration, then a steadier mount with tracking.',
-        fr: 'Dessiner le tube est plus simple qu’aligner l’optique. L’essentiel du travail restant porte sur l’alignement et la calibration, puis sur une monture plus stable avec suivi.',
-      } },
+      { type: 'heading', text: { en: 'What comes next', fr: 'La suite' } },
+      { type: 'list', items: [
+        { en: 'Print and assemble the parts, then align the optics. This is the hard part.', fr: 'Imprimer et assembler les pièces, puis aligner l’optique. C’est la partie difficile.' },
+        { en: 'Measure what I calculated: the real focal distance, the drift with temperature, the bending, and the image of a star.', fr: 'Mesurer ce que j’ai calculé : la vraie distance focale, la dérive avec la température, la flexion et l’image d’une étoile.' },
+        { en: 'Move to a standard 31.75 mm eyepiece holder and a larger mirror, then add a Barlow lens and an astronomy camera.', fr: 'Passer à un porte-oculaire standard de 31,75 mm et à un miroir plus grand, puis ajouter une lentille de Barlow et une caméra astronomique.' },
+        { en: 'Add a steadier mount with tracking.', fr: 'Ajouter une monture plus stable, avec suivi.' },
+      ] },
     ],
   },
 
@@ -372,10 +512,11 @@ window.PROJECTS = [
         fr: 'Lors d’un essai de compression sur l’implant seul, une caméra a suivi un point marqué sur la pièce. À 150 N, il s’était déplacé de 0,228 mm. J’ai construit le modèle Abaqus de cet essai pour voir si je retrouvais cette valeur.',
       } },
       { type: 'text', text: {
-        en: 'The supports turned out to matter most. Clamping the ends made the part far too stiff. Holding it on two narrow bands was closer, but still kept its ends from pivoting. I replaced the bands with two edges, so that the ends could turn as they do in the test.',
-        fr: 'Les appuis se sont révélés décisifs. Encastrer les extrémités rendait la pièce beaucoup trop raide. La poser sur deux bandes étroites était plus proche, mais empêchait encore les extrémités de pivoter. J’ai remplacé les bandes par deux arêtes, pour qu’elles tournent comme pendant l’essai.',
+        en: 'The supports turned out to matter most. Clamping the ends made the part far too stiff, with only about 0.03 mm of displacement. Holding it on two narrow bands was closer, but still kept its ends from pivoting. I replaced the bands with two edges, so that the ends could turn as they do in the test.',
+        fr: 'Les appuis se sont révélés décisifs. Encastrer les extrémités rendait la pièce beaucoup trop raide, avec environ 0,03 mm de déplacement seulement. La poser sur deux bandes étroites était plus proche, mais empêchait encore les extrémités de pivoter. J’ai remplacé les bandes par deux arêtes, pour qu’elles tournent comme pendant l’essai.',
       } },
       { type: 'image', src: 'assets/img/projects/prosthesis-mesh.jpg', alt: { en: 'The same implant meshed three times, from coarse to fine', fr: 'Le même implant maillé trois fois, du plus grossier au plus fin' }, caption: { en: 'My three meshes: 2 mm, 1 mm and 0.5 mm, from 7,227 to 150,447 elements', fr: 'Mes trois maillages : 2 mm, 1 mm et 0,5 mm, de 7 227 à 150 447 éléments' } },
+      { type: 'image', src: 'assets/img/projects/prosthesis-displacement.jpg', alt: { en: 'Abaqus displacement map of the implant bending under load', fr: 'Carte des déplacements de l’implant sous charge, dans Abaqus' }, caption: { en: 'Displacement at 150 N, in millimeters. The middle of the implant moves by about 0.23 mm, in red, while the ends pivot on their supports.', fr: 'Déplacement à 150 N, en millimètres. Le milieu de l’implant bouge d’environ 0,23 mm, en rouge, pendant que les extrémités pivotent sur leurs appuis.' } },
       { type: 'table',
         head: [{ en: 'Case', fr: 'Cas' }, { en: 'Displacement', fr: 'Déplacement' }, { en: 'Difference', fr: 'Écart' }],
         rows: [
@@ -389,6 +530,12 @@ window.PROJECTS = [
         en: 'One mesh landed within 1% of the test. A finer one did not, so I reported the range instead of the best number. Supports reduced to a line probably explain the gap.',
         fr: 'Un maillage tombait à 1 % de l’essai. Un maillage plus fin, non : j’ai donc donné l’intervalle plutôt que le meilleur chiffre. Des appuis réduits à une ligne expliquent probablement l’écart.',
       } },
+      { type: 'heading', text: { en: 'What the model cannot say yet', fr: 'Ce que le modèle ne dit pas encore' } },
+      { type: 'list', items: [
+        { en: '<strong>The material.</strong> The printed resin’s data sheet gives a stiffness between 1,779 and 2,385 MPa. That spread weighs more than the gap between my model and the test.', fr: '<strong>Le matériau.</strong> La fiche technique de la résine imprimée donne une rigidité entre 1 779 et 2 385 MPa. Cette dispersion pèse plus que l’écart entre mon modèle et l’essai.' },
+        { en: '<strong>The contact.</strong> I modeled the supports as fixed edges, not as real contact between two parts.', fr: '<strong>Le contact.</strong> J’ai modélisé les appuis par des arêtes fixes, et non par un vrai contact entre deux pièces.' },
+        { en: '<strong>The number of tests.</strong> There was only one. It takes several to separate the scatter of the part from the error of the model.', fr: '<strong>Le nombre d’essais.</strong> Il n’y en a eu qu’un. Il en faut plusieurs pour séparer la dispersion de la pièce de l’erreur du modèle.' },
+      ] },
       { type: 'heading', text: { en: 'The new implant', fr: 'Le nouvel implant' } },
       { type: 'text', text: {
         en: 'The design under study combines two kinds of fixation: a finned central peg set directly in the bone, and three smaller pegs held by cement.',
@@ -412,7 +559,7 @@ window.PROJECTS = [
     },
     role: { en: 'Individual project', fr: 'Projet individuel' },
     dates: { en: 'November 2024 to June 2025', fr: 'Novembre 2024 à juin 2025' },
-    cover: { src: 'assets/img/projects/turbine-cover.jpg', alt: { en: 'The wind turbine prototype', fr: 'Le prototype d’éolienne' } },
+    cover: { src: { en: 'assets/img/projects/turbine-wiring-en.png', fr: 'assets/img/projects/turbine-wiring-fr.png' }, fit: 'contain', background: '#f8f9fb', whole: true, alt: { en: 'Wiring diagram: Arduino board, breadboard, servomotor with potentiometer, external supply and wind vane', fr: 'Schéma de câblage : carte Arduino, plaque d’essai, servomoteur avec potentiomètre, alimentation externe et girouette' } },
     facts: [
       { label: { en: 'Context', fr: 'Contexte' }, value: { en: 'TIPE, the supervised research project of the French engineering entrance exams', fr: 'TIPE, projet de recherche encadré des concours' } },
       { label: { en: 'Tools', fr: 'Outils' }, value: { en: 'Arduino, servomotor, wind sensor', fr: 'Arduino, servomoteur, capteur de vent' } },
@@ -431,6 +578,12 @@ window.PROJECTS = [
         { en: 'Smoothed and recalibrated the vane signal, then added a dead zone so that gusts no longer shake the nacelle.', fr: 'Lissé et recalibré le signal de la girouette, puis ajouté une zone morte pour que les rafales ne fassent plus osciller la nacelle.' },
         { en: 'Presented and defended the results before a jury during the national entrance exams.', fr: 'Présenté et défendu les résultats devant un jury lors des concours nationaux.' },
       ] },
+      { type: 'heading', text: { en: 'From the wind to the motor', fr: 'Du vent au moteur' } },
+      { type: 'text', text: {
+        en: 'The wind vane changes its electrical resistance with its angle. The Arduino reads the resulting voltage as a number from 0 to 1,023 and matches it to an angle. The first readings were noisy and sometimes wrong, so I smoothed the voltage and calibrated the vane again on a sheet with angles drawn on it.',
+        fr: 'La résistance électrique de la girouette change avec son angle. L’Arduino lit la tension obtenue comme un nombre de 0 à 1 023 et l’associe à un angle. Les premières mesures étaient bruitées, parfois fausses : j’ai lissé la tension et recalibré la girouette sur une feuille où les angles étaient tracés.',
+      } },
+      { type: 'video', narrow: true, src: 'assets/video/turbine.mp4', poster: 'assets/img/projects/turbine-poster.jpg', caption: { en: 'I turn the vane by hand and the servomotor follows (20 s, no sound). This is an informal demonstration, not a measurement. The background and the angle dial were redrawn with AI to make it easier to read. The hand, the vane and the servomotor come from the original footage.', fr: 'Je tourne la girouette à la main et le servomoteur la suit (20 s, sans son). C’est une démonstration informelle, pas une mesure. Le décor et le cadran des angles ont été refaits par IA pour la rendre plus lisible. La main, la girouette et le servomoteur viennent de la vidéo d’origine.' } },
       { type: 'heading', text: { en: 'What I measured', fr: 'Ce que j’ai mesuré' } },
       { type: 'table',
         head: [{ en: 'Control', fr: 'Correction' }, { en: 'Static error', fr: 'Erreur statique' }, { en: 'Response time (5%)', fr: 'Temps de réponse (5 %)' }, { en: 'Behavior', fr: 'Comportement' }],
@@ -445,7 +598,32 @@ window.PROJECTS = [
         en: 'The textbook answer, a PID, removed the error but took almost 24 seconds. Moving in 1° steps gave the same precision about four times faster.',
         fr: 'La réponse classique, un PID, annulait l’erreur mais prenait presque 24 secondes. Avancer par pas de 1° a donné la même précision environ quatre fois plus vite.',
       } },
-      { type: 'video', src: 'assets/video/turbine.mp4', caption: { en: 'The nacelle following the wind', fr: 'La nacelle qui suit le vent' } },
+      { type: 'gallery', whole: true, legend: [
+        { color: '#0a50e6', text: { en: 'Setpoint (wind vane)', fr: 'Consigne (girouette)' } },
+        { color: '#f01010', text: { en: 'Response (servomotor)', fr: 'Réponse (servomoteur)' } },
+      ], items: [
+        { src: 'assets/img/projects/turbine-none.png', alt: { en: 'Two curves: the servomotor stays below the angle of the vane', fr: 'Deux courbes : le servomoteur reste sous l’angle de la girouette' }, caption: { en: 'No correction: the servomotor stops short of the target', fr: 'Sans correction : le servomoteur s’arrête avant la cible' } },
+        { src: 'assets/img/projects/turbine-kp18.jpg', alt: { en: 'The servomotor swings back and forth before settling', fr: 'Le servomoteur oscille avant de se stabiliser' }, caption: { en: 'Proportional, Kp = 1.8: strong oscillation, and still an error', fr: 'Proportionnelle, Kp = 1,8 : fortes oscillations, et toujours une erreur' } },
+        { src: 'assets/img/projects/turbine-pid.png', alt: { en: 'The servomotor climbs slowly toward the target', fr: 'Le servomoteur rejoint lentement la cible' }, caption: { en: 'PID: it gets there, slowly', fr: 'PID : il y arrive, lentement' } },
+        { src: 'assets/img/projects/turbine-step.jpg', alt: { en: 'The servomotor follows each change of the vane in a straight ramp', fr: 'Le servomoteur suit chaque changement de la girouette en ligne droite' }, caption: { en: 'Step by step: on target for the first two positions, with a gap left on the last one', fr: 'Pas à pas : la cible est atteinte sur les deux premières positions, un écart reste sur la dernière' } },
+      ] },
+      { type: 'text', text: {
+        en: 'Each graph shows the angle over time, as plotted by the Arduino.',
+        fr: 'Chaque graphe montre l’angle au cours du temps, tracé par l’Arduino.',
+      } },
+      { type: 'heading', text: { en: 'Holding steady in gusts', fr: 'Tenir dans les rafales' } },
+      { type: 'text', text: {
+        en: 'I placed a fan in front of the vane to imitate gusts. The vane shook, and the servomotor shook with it. I added an 18° dead zone: smaller changes no longer move the target.',
+        fr: 'J’ai placé un ventilateur devant la girouette pour imiter des rafales. La girouette tremblait, et le servomoteur avec elle. J’ai ajouté une zone morte de 18° : les variations plus petites ne déplacent plus la cible.',
+      } },
+      { type: 'gallery', whole: true, items: [
+        { src: 'assets/img/projects/turbine-rig.jpg', alt: { en: 'The fan blowing on the wind vane, linked to the Arduino and the servomotor', fr: 'Le ventilateur soufflant sur la girouette, reliée à l’Arduino et au servomoteur' }, caption: { en: 'The gust test, with the fan on the left', fr: 'L’essai de rafales, avec le ventilateur à gauche' } },
+        { src: 'assets/img/projects/turbine-deadzone.png', alt: { en: 'The vane oscillates while the target and the servomotor stay flat', fr: 'La girouette oscille tandis que la cible et le servomoteur restent stables' }, legend: [
+          { color: '#3838e0', text: { en: 'Wind vane', fr: 'Girouette' } },
+          { color: '#e03030', text: { en: 'Setpoint', fr: 'Consigne' } },
+          { color: '#0b8a0b', text: { en: 'Response (servomotor)', fr: 'Réponse (servomoteur)' } },
+        ], caption: { en: 'With the dead zone: the vane keeps moving, while the setpoint and the servomotor hold still', fr: 'Avec la zone morte : la girouette bouge toujours, la consigne et le servomoteur restent stables' } },
+      ] },
     ],
   },
 
@@ -504,10 +682,28 @@ window.PROJECTS = [
         en: 'Necklaces and brooches that diffuse fragrance as they are worn, with refillable scent capsules and sustainable materials. The wearer can change the scent instead of buying another bottle.',
         fr: 'Des colliers et des broches qui diffusent un parfum lorsqu’on les porte, avec des capsules rechargeables et des matériaux durables. On change de parfum sans racheter un flacon.',
       } },
+      { type: 'heading', text: { en: 'A watch movement that releases perfume', fr: 'Un mouvement de montre qui diffuse un parfum' } },
+      { type: 'text', text: {
+        en: 'There is no battery and no electronics. You wind it with a crown, like a watch. A spring drives a train of gears, and an escapement keeps the speed constant. It turns a disc cut with spiral channels, above a felt pad soaked in perfume. The perfume rises through the channels and leaves by six openings on the side, in small puffs.',
+        fr: 'Il n’y a ni pile ni électronique. On le remonte avec une couronne, comme une montre. Un ressort entraîne des engrenages, et un échappement garde la vitesse constante. L’ensemble fait tourner un disque creusé de canaux en spirale, au-dessus d’un feutre imbibé de parfum. Le parfum monte dans les canaux et sort par six ouvertures sur le côté, par petites bouffées.',
+      } },
+      { type: 'image', src: 'assets/img/projects/brandstorm-mechanism.jpg', alt: { en: '3D model of the complete mechanism', fr: 'Modèle 3D du mécanisme complet' }, caption: { en: 'The complete mechanism', fr: 'Le mécanisme complet' } },
+      { type: 'image', narrow: true, src: 'assets/img/projects/brandstorm-crown.jpg', alt: { en: '3D model of a ring-shaped part with a notched edge', fr: 'Modèle 3D d’une pièce en anneau au bord cranté' }, caption: { en: '3D model of the winding crown', fr: 'Modèle 3D de la couronne de remontage' } },
+      { type: 'list', items: [
+        { en: 'At least six hours of diffusion each time it is wound.', fr: 'Au moins six heures de diffusion à chaque remontage.' },
+        { en: 'A refill in under a minute, with no tools.', fr: 'Une recharge en moins d’une minute, sans outil.' },
+        { en: 'No sound beyond 30 cm.', fr: 'Aucun bruit au-delà de 30 cm.' },
+        { en: 'Parts in brass and stainless steel, which can be recycled.', fr: 'Des pièces en laiton et en acier inoxydable, recyclables.' },
+      ] },
+      { type: 'text', text: {
+        en: 'These are design goals. We have a full 3D model, but no real object to measure them on. After the competition, the team kept working on the mechanism on its own until June 2026. Tuning the escapement would take a watchmaker.',
+        fr: 'Ce sont des objectifs de conception. Nous avons un modèle 3D complet, mais pas d’objet réel pour les mesurer. Après le concours, l’équipe a poursuivi seule le travail sur le mécanisme jusqu’en juin 2026. Le réglage de l’échappement demanderait un horloger.',
+      } },
       { type: 'heading', text: { en: 'What I did', fr: 'Ce que j’ai fait' } },
       { type: 'list', items: [
         { en: 'Conducted market research and an analysis of consumer habits.', fr: 'Mené une étude de marché et une analyse des habitudes de consommation.' },
-        { en: 'Designed the diffuser and its micro-mechanisms in CAD.', fr: 'Conçu le diffuseur et ses micro-mécanismes en CAO.' },
+        { en: 'Directed the design of the diffuser and its micro-mechanisms.', fr: 'Dirigé la conception du diffuseur et de ses micro-mécanismes.' },
+        { en: 'Defended the wearer’s point of view: how visible the mechanism should be, how loud its ticking, how often to wind it.', fr: 'Défendu le point de vue de l’utilisateur : la visibilité du mécanisme, le bruit du tic-tac, la fréquence de remontage.' },
         { en: 'Pitched the product to a jury at Arts et Métiers.', fr: 'Présenté le produit devant un jury aux Arts et Métiers.' },
       ] },
       { type: 'heading', text: { en: 'Concept targets', fr: 'Objectifs du concept' } },
