@@ -480,7 +480,7 @@ window.PROJECTS = [
     },
     role: { en: 'Team of 6, individual finite element study', fr: 'Équipe de 6, étude éléments finis individuelle' },
     dates: { en: 'September 2026 to January 2027', fr: 'Septembre 2026 à janvier 2027' },
-    cover: { src: 'assets/img/projects/prosthesis-cover.jpg', fit: 'contain', background: '#fff', alt: { en: 'Anatomic shoulder prosthesis: diagram of the humeral and glenoid implants, and X-ray of an implanted shoulder', fr: 'Prothèse anatomique d’épaule : schéma des implants huméral et glénoïdien, et radiographie d’une épaule implantée' } },
+    cover: { src: { en: 'assets/img/projects/prosthesis-cover-en.jpg', fr: 'assets/img/projects/prosthesis-cover.jpg' }, fit: 'contain', background: '#fff', alt: { en: 'Anatomic shoulder prosthesis: diagram of the humeral and glenoid implants, and X-ray of an implanted shoulder', fr: 'Prothèse anatomique d’épaule : schéma des implants huméral et glénoïdien, et radiographie d’une épaule implantée' } },
     facts: [
       { label: { en: 'Context', fr: 'Contexte' }, value: { en: 'Case study, Arts et Métiers', fr: 'Cas d’étude, Arts et Métiers' } },
       { label: { en: 'Tools', fr: 'Outils' }, value: { en: 'Abaqus, 3D printing', fr: 'Abaqus, impression 3D' } },
@@ -709,8 +709,7 @@ window.PROJECTS = [
       { type: 'heading', text: { en: 'Concept targets', fr: 'Objectifs du concept' } },
       { type: 'stats', items: [
         { value: '60 g', label: { en: 'weight', fr: 'poids' } },
-        { value: { en: '€800 – 6,000', fr: '800 – 6 000 €' }, label: { en: 'price range, by brand', fr: 'gamme de prix, selon la marque' } },
-        { value: { en: '> 60%', fr: '> 60 %' }, label: { en: 'estimated gross margin', fr: 'marge brute estimée' } },
+        { value: { en: '€400 – 900', fr: '400 – 900 €' }, label: { en: 'target price, by finish and material', fr: 'prix visé, selon les finitions et les matériaux' } },
       ] },
       { type: 'image', src: 'assets/img/projects/brandstorm-product.jpg', alt: { en: 'The fragrance jewelry', fr: 'Le bijou parfumé' } },
     ],

@@ -71,8 +71,7 @@ button{ font: inherit; color: inherit; }
 .hero{ position: relative; overflow: hidden; min-height: min(100svh - 64px, 1000px); padding: clamp(12px, 3vh, 40px) var(--gutter) 40px; background: var(--orange); }
 .hero-text{ position: relative; z-index: 1; }
 .hero h1{ margin-left: -.05em; font-size: clamp(5rem, min(17.2vw, 26svh), 19rem); line-height: .79; letter-spacing: -.055em; }
-.hero-lede{ margin-top: clamp(28px, 5vh, 52px); max-width: 28ch; font-size: clamp(1.4rem, 2.15vw, 2.1rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
-.hero-sub{ margin-top: 14px; max-width: 47ch; font-weight: 500; }
+.hero-sub{ margin-top: clamp(28px, 5vh, 52px); max-width: 47ch; font-weight: 500; }
 .hero .actions{ margin-top: 26px; max-width: 46vw; }
 .hero-portrait{ position: absolute; right: 0; bottom: 0; width: min(51vw, 860px); animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes rise{ from{ transform: translateY(8%); } }

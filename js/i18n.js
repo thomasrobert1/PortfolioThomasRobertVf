@@ -33,7 +33,6 @@
     'nav.about': 'À propos',
     'nav.contact': 'Contact',
 
-    'hero.lede': 'Je travaille sur la propulsion plasma pour petits satellites, de l’étude de faisabilité au prototype.',
     'hero.sub': 'Étudiant en génie mécanique aux Arts et Métiers, Paris. Je candidate actuellement à des masters aux États-Unis pour la rentrée 2027, et je cherche un stage pour l’été 2027.',
     'hero.projects': 'Voir mes projets',
     'hero.resume': 'CV (PDF)',
@@ -54,7 +53,7 @@
     'exp.amje.role': 'Responsable Qualité, Performance &amp; Audit',
     'exp.amje.org': 'AMJE, la junior de conseil en ingénierie des Arts et Métiers (350 k€ de chiffre d’affaires). Membre du bureau.',
     'exp.amje.date': 'Depuis juin 2026, Paris',
-    'exp.amje.list': '<li>Relu et corrigé <strong>plus de 300 documents et rapports</strong>, et audité 10 missions.</li><li>Encadre une équipe de 6, et co-encadre 50 chargés d’affaires avec le directeur commercial.</li><li>Développe un outil d’IA qui détecte les erreurs et non-conformités dans des documents anonymisés.</li><li>Co-piloté une équipe de 4 pour deux prix nationaux 2026 : le Prix Alten de la meilleure étude en ingénierie (finaliste) et le Prix BNP Paribas de la meilleure stratégie IA &amp; performance.</li><li>En formation d’auditeur-conseil à la CNJE : deux étapes sur trois validées.</li>',
+    'exp.amje.list': '<li>Relu et corrigé <strong>plus de 300 documents et rapports</strong>, et audité 10 missions.</li><li>Encadre une équipe de 6, et co-encadre 50 chargés d’affaires avec le directeur commercial.</li><li>Développe un outil d’IA qui détecte les erreurs et non-conformités dans des documents anonymisés.</li><li>Co-piloté une équipe de 4 pour deux prix nationaux 2026, avec AMJE <strong>finaliste des deux</strong> : le Prix Alten de la meilleure étude en ingénierie et le Prix BNP Paribas de la meilleure stratégie IA &amp; performance.</li><li>En formation d’auditeur-conseil à la CNJE : deux étapes sur trois validées.</li>',
     'exp.tutor.role': 'Professeur particulier indépendant',
     'exp.tutor.org': 'Ma propre activité, déclarée en micro-entreprise',
     'exp.tutor.date': 'Depuis décembre 2026, Paris',
