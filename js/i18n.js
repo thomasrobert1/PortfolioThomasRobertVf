@@ -37,6 +37,8 @@
     'hero.projects': 'Voir mes projets',
     'hero.resume': 'CV (PDF)',
     'hero.portfolio': 'Portfolio (PDF)',
+    'cv.file': 'assets/cv/CV-FR.pdf',
+    'cv.name': 'Thomas-Robert-CV.pdf',
     'portfolio.file': 'assets/portfolio/Thomas-Robert-Portfolio-FR.pdf',
 
     'projects.title': 'Projets',
@@ -51,7 +53,7 @@
     'exp.space.date': 'Depuis août 2026, Paris',
     'exp.space.list': '<li>Lancé l’étude de faisabilité d’un propulseur de CubeSat associant une source hélicon et un chauffage ECR, et pilote son <strong>équipe de 7</strong> (septembre 2026 à janvier 2027).</li><li>Reprend le prototype hélicon lancé par l’équipe de l’an dernier, avec un assemblage à partir de janvier 2027.</li><li>Restructuré l’association : nouveaux processus, nouveaux outils, communication interne et externe repensée.</li><li>Pilote la préparation d’EPS 2027 à Lausanne.</li><li>Fondé un groupe d’astronomie amateur.</li>',
     'exp.amje.role': 'Responsable Qualité, Performance &amp; Audit',
-    'exp.amje.org': 'AMJE, la junior de conseil en ingénierie des Arts et Métiers (350 k€ de chiffre d’affaires, plus de 70 membres en France et au Maroc). Membre du bureau.',
+    'exp.amje.org': 'AMJE, la junior de conseil en ingénierie des Arts et Métiers (350 k€ de chiffre d’affaires, plus de 70 membres en France et au Maroc). Membre du conseil d’administration.',
     'exp.amje.date': 'Depuis juin 2026, Paris',
     'exp.amje.list': '<li>Pilote la qualité et la performance de la structure, et co-encadre 50 chargés d’affaires avec le directeur commercial.</li><li>Vérifie la cohérence de tous les documents contractuels envoyés aux clients et signés par eux, pendant et après chaque mission, et a audité 10 missions.</li><li>A refondu tous les processus internes et créé des outils de formation pour les membres.</li><li>Utilise l’IA pour analyser la performance de la structure, et a mis en place un outil de détection d’erreurs pour des documents anonymisés et un chatbot Slack sur les règles juridiques et internes.</li><li>Co-piloté une équipe de 4 pour deux prix nationaux 2026, avec AMJE <strong>finaliste des deux</strong> : le Prix Alten de la meilleure étude en ingénierie et le Prix BNP Paribas de la meilleure stratégie IA &amp; performance.</li><li>En formation d’auditeur-conseil à la CNJE : une étape sur trois validée.</li>',
     'exp.tutor.role': 'Professeur particulier indépendant',
@@ -108,7 +110,7 @@
     'contact.grad': 'Mes candidatures à des masters américains sont en cours. Si vous étudiez mon dossier, je répondrai volontiers à vos questions, et je serais ravi d’échanger sur la propulsion, les systèmes spatiaux ou la conception mécanique dans votre groupe.',
     'contact.gradCta': 'M’écrire au sujet de ma candidature',
     'contact.internT': 'Stages, été 2027',
-    'contact.intern': 'Je cherche un travail concret en conception mécanique, en essais ou sur du matériel spatial, en entreprise ou en laboratoire universitaire. Disponible du 7 juin à début août 2027.',
+    'contact.intern': 'Je cherche un travail concret en conception mécanique, en essais ou sur du matériel spatial, en entreprise ou en laboratoire universitaire. Disponible de début juin à mi-août 2027.',
     'contact.internCta': 'M’écrire au sujet d’un stage',
     /* --- Textes créés en JavaScript --- */
     'ui.menuOpen': 'Ouvrir le menu',

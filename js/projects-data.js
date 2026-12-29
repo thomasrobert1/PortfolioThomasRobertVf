@@ -68,7 +68,7 @@ window.PROJECTS = [
     dates: { en: 'September 2026 to January 2027', fr: 'Septembre 2026 à janvier 2027' },
     facts: [
       { label: { en: 'Context', fr: 'Contexte' }, value: { en: 'Semester project, Arts et Métiers and AM Space', fr: 'Projet de semestre, Arts et Métiers et AM Space' } },
-      { label: { en: 'Status', fr: 'Statut' }, value: { en: 'In progress, theory only', fr: 'En cours, théorie uniquement' } },
+      { label: { en: 'Status', fr: 'Statut' }, value: { en: 'In progress, theory only so far, tests coming soon', fr: 'En cours, théorie seule pour l’instant, essais à venir' } },
     ],
     blocks: [
       { type: 'stats', items: [
@@ -162,7 +162,7 @@ window.PROJECTS = [
       { type: 'list', items: [
         { en: 'Manage the project and its team of seven students.', fr: 'Je pilote le projet et son équipe de sept étudiants.' },
         { en: 'Lead and coordinate the theoretical work on ECR and helicon heating. I also oversaw the review of the model left by the earlier AM Space team, which led to eight corrections.', fr: 'Je mène et coordonne l’étude théorique des chauffages ECR et hélicon. J’ai aussi supervisé la relecture du modèle laissé par l’équipe précédente d’AM Space, qui a abouti à huit corrections.' },
-        { en: 'Design the argon test program that will check the model, and oversee the team’s work on it.', fr: 'Je conçois le programme d’essais en argon qui confrontera le modèle à l’expérience, et je supervise le travail de l’équipe sur ce point.' },
+        { en: 'Oversee the design of the argon test program that will check the model. The tests are coming soon, and I will be part of the team that runs them.', fr: 'Je supervise la conception du programme d’essais en argon qui confrontera le modèle à l’expérience. Les essais auront lieu prochainement, et je ferai partie de l’équipe qui les réalisera.' },
       ] },
       { type: 'text', text: {
         en: 'The team is preparing to present this work at EPS 2027 in Lausanne, Switzerland.',
@@ -260,8 +260,8 @@ window.PROJECTS = [
     drawing: 'inventory',
     title: { en: 'Inventory system for an astrophysics laboratory', fr: 'Système d’inventaire pour un laboratoire d’astrophysique' },
     summary: {
-      en: 'I counted and characterized 1,200 components at the Marseille Astrophysics Laboratory, then built the web tool that keeps track of them.',
-      fr: 'J’ai inventorié et caractérisé 1 200 composants au Laboratoire d’Astrophysique de Marseille, puis développé l’outil web qui permet de les suivre.',
+      en: 'I counted and characterized more than 1,200 components across 300 references at the Marseille Astrophysics Laboratory, then built the web tool that keeps track of them.',
+      fr: 'J’ai inventorié et caractérisé plus de 1 200 composants répartis en 300 références au Laboratoire d’Astrophysique de Marseille, puis développé l’outil web qui permet de les suivre.',
     },
     role: { en: 'Research intern', fr: 'Stagiaire de recherche' },
     dates: { en: 'July 2026', fr: 'Juillet 2026' },
@@ -272,8 +272,8 @@ window.PROJECTS = [
     ],
     blocks: [
       { type: 'stats', items: [
-        { value: { en: '1,200', fr: '1 200' }, label: { en: 'components inventoried', fr: 'composants inventoriés' } },
-        { value: '300+', label: { en: 'references', fr: 'références' } },
+        { value: { en: '1,200+', fr: '1 200+' }, label: { en: 'components inventoried', fr: 'composants inventoriés' } },
+        { value: '300', label: { en: 'references', fr: 'références' } },
       ] },
       { type: 'heading', text: { en: 'The problem', fr: 'Le problème' } },
       { type: 'text', text: {
@@ -292,7 +292,7 @@ window.PROJECTS = [
         { en: '<strong>Management.</strong> The team adds or removes categories, locations and members itself.', fr: '<strong>Gestion.</strong> L’équipe ajoute ou retire elle-même des catégories, des emplacements et des membres.' },
         { en: '<strong>Backup.</strong> One click exports the whole database to a CSV file.', fr: '<strong>Sauvegarde.</strong> Un clic exporte toute la base dans un fichier CSV.' },
       ] },
-      { type: 'heading', text: { en: 'Sorting 1,200 components', fr: 'Trier 1 200 composants' } },
+      { type: 'heading', text: { en: 'Sorting more than 1,200 components', fr: 'Trier plus de 1 200 composants' } },
       { type: 'text', text: {
         en: 'I emptied the cabinets onto two large tables and grouped the parts by type. Lenses and mirrors came first: a fingerprint can damage them for good, and many were no longer in their own box. For translation stages with no reference, I measured the travel and wrote it on a label.',
         fr: 'J’ai vidé les armoires sur deux grandes tables et regroupé les pièces par type. D’abord les lentilles et les miroirs : une trace de doigt peut les abîmer définitivement, et beaucoup n’étaient plus dans leur boîte. Pour les platines de translation sans référence, j’ai mesuré la course et je l’ai notée sur une étiquette.',
@@ -639,7 +639,7 @@ window.PROJECTS = [
     cover: { src: 'assets/img/projects/amje-cover.png', alt: { en: 'The document checking tool', fr: 'L’outil de vérification de documents' } },
     facts: [
       { label: { en: 'Context', fr: 'Contexte' }, value: { en: 'AMJE, student-run engineering consulting firm', fr: 'AMJE, junior de conseil en ingénierie' } },
-      { label: { en: 'Status', fr: 'Statut' }, value: { en: 'In progress', fr: 'En cours' } },
+      { label: { en: 'Status', fr: 'Statut' }, value: { en: 'Both AI tools in use, ERP continuously improved', fr: 'Les deux outils d’IA fonctionnent, l’ERP est en amélioration continue' } },
     ],
     blocks: [
       { type: 'stats', items: [
@@ -651,7 +651,7 @@ window.PROJECTS = [
       { type: 'list', items: [
         { en: '<strong>Document checker.</strong> An AI tool that detects errors and non-compliance in anonymized documents.', fr: '<strong>Vérificateur de documents.</strong> Un outil d’IA qui détecte erreurs et non-conformités dans des documents anonymisés.' },
         { en: '<strong>Slack assistant.</strong> A chatbot that helps members understand legal procedures.', fr: '<strong>Assistant Slack.</strong> Un chatbot qui aide les membres à comprendre les procédures juridiques.' },
-        { en: '<strong>Internal ERP.</strong> I contribute to the management software the firm is building for itself.', fr: '<strong>ERP interne.</strong> Je contribue au logiciel de gestion que la structure développe pour elle-même.' },
+        { en: '<strong>Internal ERP.</strong> I contribute to the management software the firm develops for itself and keeps improving.', fr: '<strong>ERP interne.</strong> Je contribue au logiciel de gestion que la structure développe pour elle-même et améliore en continu.' },
         { en: '<strong>Self-training material</strong> for its 50 business managers.', fr: '<strong>Supports d’auto-formation</strong> pour ses 50 chargés d’affaires.' },
       ] },
       { type: 'image', src: 'assets/img/projects/amje-tool.png', alt: { en: 'The document checker on an anonymized file', fr: 'Le vérificateur sur un fichier anonymisé' } },
