@@ -240,7 +240,6 @@ window.PROJECTS = [
         { en: 'Assemble the radio-frequency chain: signal source, two amplifier stages, and the matching box that keeps power from bouncing back to the generator.', fr: 'Assembler la chaîne radiofréquence : source, deux étages d’amplification, et la boîte d’accord qui évite que la puissance ne revienne vers le générateur.' },
         { en: 'Set up the vacuum bench. The thruster stays in open air and only the plasma jet enters the chamber.', fr: 'Monter le banc sous vide. Le propulseur reste à l’air libre, seul le jet de plasma entre dans l’enceinte.' },
         { en: 'Aim for a first plasma in argon, then characterize it.', fr: 'Viser un premier plasma en argon, puis le caractériser.' },
-        { en: 'Prepare the project for C’Space 2027, the CNES student event.', fr: 'Préparer le projet pour le C’Space 2027, l’événement étudiant du CNES.' },
       ] },
       { type: 'image', narrow: true, src: { en: 'assets/img/projects/helicon-prototype-bench-en.png', fr: 'assets/img/projects/helicon-prototype-bench-fr.png' }, alt: { en: 'Diagram of a four-way cross linking the thruster, a pressure gauge, a window and a pump', fr: 'Schéma d’une croix à quatre voies reliant le propulseur, une jauge de pression, une vitre et une pompe' }, caption: { en: 'The planned vacuum bench: a four-way aluminum cross. The camera looks straight into the plasma through the window.', fr: 'Le banc sous vide prévu : une croix en aluminium à quatre voies. La caméra regarde le plasma de face à travers la vitre.' } },
       { type: 'text', text: {
