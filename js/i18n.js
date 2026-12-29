@@ -62,8 +62,8 @@
     'exp.tutor.list': '<li>Créé ma micro-entreprise pour accompagner des collégiens et des lycéens en <strong>maths, physique et sciences de l’ingénieur</strong>.</li><li>Propose du soutien scolaire, de l’aide aux devoirs et un accompagnement par matière. Premiers clients déjà identifiés.</li>',
 
     'edu.title': 'Formation',
-    'edu.am.text': '<p>L’une des 10 premières écoles d’ingénieurs françaises.</p><p class="muted">Mécanique des fluides, des solides et des milieux continus, éléments finis, matériaux, thermodynamique, simulation industrielle, conception et fabrication, entrepreneuriat.</p>',
-    'edu.cpge.text': '<p>Classé dans les <strong>25 % premiers sur 3 684 candidats</strong> au concours CentraleSupélec (PSI).</p><p class="muted">Algèbre, analyse, topologie, mécanique, thermodynamique, électromagnétisme, sciences de l’ingénieur.</p>',
+    'edu.am.text': '<p>L’une des 10 premières écoles d’ingénieurs françaises.</p><p class="muted">Mécanique des fluides, des solides et des milieux continus, éléments finis, matériaux, thermodynamique, mathématiques, informatique, simulation industrielle, conception et fabrication, organisation industrielle, entrepreneuriat.</p>',
+    'edu.cpge.text': '<p>L’une des <strong>5 meilleures</strong> classes préparatoires aux écoles d’ingénieurs en France. Classé dans les <strong>25 % premiers sur 3 684 candidats</strong> au concours CentraleSupélec (PSI).</p><p class="muted">Algèbre, analyse, topologie, mécanique, thermodynamique, électromagnétisme, sciences de l’ingénieur.</p>',
 
     'skills.title': 'Compétences',
     'skills.designT': 'Conception',
@@ -73,7 +73,7 @@
     'skills.controlT': 'Asservissement',
     'skills.control': 'Arduino, régulation PID, capteurs',
     'skills.toolsT': 'Outils numériques',
-    'skills.tools': 'Airtable, applications Slack, Microsoft 365, Adobe Creative Suite',
+    'skills.tools': 'Airtable, applications Slack, Microsoft 365, Adobe Creative Suite, Canva',
 
     'about.title': 'À propos',
     'about.text': '<p class="about-lead">Un bon matériel ne représente que la moitié du travail. Un projet spatial demande aussi un planning, un budget et une équipe menés avec la même rigueur. Je veux un métier qui couvre ces deux moitiés.</p><p>J’ai grandi entre le sud de la France et Berlin, où j’ai vécu cinq ans. Mon anglais et mon allemand viennent de là, tout comme l’habitude de prendre le temps de comprendre à fond avant d’agir.</p><p>En dehors de l’ingénierie : badminton, tennis, échecs, pêche, cuisine, et les planètes par nuit claire.</p>',
@@ -88,7 +88,7 @@
     'places.laz': '<b>Classes préparatoires</b>GPA 3,96/4,0',
     'places.lam': '<b>Stagiaire de recherche</b>Juillet 2026',
     'places.space': '<b>Vice-président</b>Depuis août 2026',
-    'places.amje': '<b>Responsable Qualité &amp; Audit</b>Depuis juin 2026',
+    'places.amje': '<b>Responsable Qualité, Performance &amp; Audit</b>Depuis juin 2026',
     'edu.am.title': 'Programme Grande École, génie mécanique et industriel',
     'edu.am.date': 'Depuis 2025. GPA 3,50/4,0 (1ʳᵉ année)',
     'edu.cpge.title': 'Classes préparatoires MPSI/PSI',
@@ -105,7 +105,7 @@
     'about.photo': 'Les élèves des Arts et Métiers devant la tombe du Soldat inconnu, à l’Arc de Triomphe.',
     'about.photoAlt': 'Élèves des Arts et Métiers en uniforme autour de la flamme, de nuit',
     'skills.langT': 'Langues',
-    'skills.lang': 'Français (langue maternelle), anglais (C1, TOEFL iBT 5/6), allemand (C1)',
+    'skills.lang': 'Français (langue maternelle), anglais (C1, TOEFL iBT 5/6, 22 avril 2026), allemand (C1)',
     'contact.gradT': 'Candidatures en master, rentrée 2027',
     'contact.grad': 'Mes candidatures à des masters américains sont en cours. Si vous étudiez mon dossier, je répondrai volontiers à vos questions, et je serais ravi d’échanger sur la propulsion, les systèmes spatiaux ou la conception mécanique dans votre groupe.',
     'contact.gradCta': 'M’écrire au sujet de ma candidature',
